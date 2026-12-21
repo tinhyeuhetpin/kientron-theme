@@ -1,0 +1,14 @@
+/*
+Theme Name:     Theratio Child
+Theme URI:      http://wpdemo.archiwp.com/theratio/
+Description:    Make your modifications to [Parent Theme] in this child theme.
+Author:         Oceanthemes
+Author URI:     http://oceanthemes.net/
+Version:        1.0
+Template:       theratio
+*/
+
+@import url("../theratio/style.css");
+ 
+/* =Theme customization starts here
+------------------------------------------------------- */
