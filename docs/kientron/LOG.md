@@ -21,3 +21,9 @@ Ngày giờ GMT+7 | mã việc | SHA gốc | thay đổi và lý do | tệp/ID �
 - Tách studio.php, inc/render.php và parts, thêm studio.js và CSS giới hạn kt26. Đối chiếu mẫu Canva gồm hero, dải số, thư mở, triết lý, sơ đồ, giá, lưới, gallery và form. Bỏ header/footer trang chi tiết và footer liên hệ theo mẫu. Thêm URL TikTok, giữ các key cũ.
 - Tải từng ảnh riêng vào Media Library thử, không chụp trang làm giao diện. Ảnh dịch vụ, triết lý, đối tác dùng thay thế, font hệ thống, nội dung rút gọn, liên hệ giả và giá chỉ để thử. Thiếu bản xuất đầy đủ và xác nhận giá.
 - PHP lint, node --check và 6 URL khách trả 200 đúng body. Đã sửa xung đột biến toàn cục page làm sai tiêu đề WP. Chưa kiểm Elementor thật. Hoàn tác revert KT03. Tiếp KT04.
+
+## 2026-12-25 13:57 GMT+7 | KT04 | từ be9d4c0
+
+- PHP 8.4.13 check-routing.php với WP thử đạt 10 kiểm tra. Chrome + playwright-core chạy regression.cjs trên localhost 18762, fixture KT02 (Nhà ở term 2, 11 bài, 9 bài/trang, ID 29 thiếu ảnh, 30 khóa). KT_MAIL_INTERCEPTED=1 chỉ sau khi chặn pre_wp_mail. Cả 24 ảnh ở 390/768/1366/1920 không tràn ngang. Bằng chứng cục bộ dist/KT04-QA.zip gồm matrix.json, results.txt và ảnh. Đã sửa CF7 tự bọc hai select trong đoạn và chụp sau khi ảnh vẽ xong.
+- Đạt menu Enter/Escape, mở thư và thẻ, lọc và trang 2, tới Nhà chị Trang, tham số mảng, khóa mật khẩu, thiếu ảnh, nội dung cũ, Page không gán, CF7 lỗi và sent giả lập vận chuyển. Đổi ACF thấy ngay URL khách, tắt CF7 và ACF lần lượt rồi khôi phục đạt. Không gửi email thật.
+- Lint PHP và node --check đạt. Không lỗi JS từ view mới, cô lập request ngoài do antivirus chèn. debug.log còn notice dịch sớm của Theratio và warning mobile_builder tại builder.php dòng 56 trên trang cũ thiếu Meta Box. Chưa xác minh staging, SMTP, CDN, Elementor và plugin CPT thật. Hoàn tác revert KT04. Tiếp KT05.

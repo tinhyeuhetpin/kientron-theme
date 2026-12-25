@@ -164,3 +164,9 @@ body.kt26{--ink:#151515;--pad:clamp(24px,5vw,106px);margin:0;background:white;co
 .kt26 .kt-steps article>div{margin-bottom:.5em}
 .kt26 .kt-steps article{font-size:.9em}
 }
+.kt26 .kt-choices>p{display:contents}
+.kt26 .kt-choices>p>br{display:none}
+.kt26 .kt-inquiry select{padding-inline:0}
+.kt26 .kt-inquiry .kt-choices{margin-bottom:1em}
+.kt26 .kt-bar .kt-brand img{width:3.8em;height:3.8em}
+.kt26 .kt-bar{padding-block:.35em}
