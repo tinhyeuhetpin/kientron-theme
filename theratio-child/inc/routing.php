@@ -55,7 +55,22 @@ add_filter('template_include', function ($original) {
     $view = kt26_view();
     if (!$view) return $original;
     set_query_var('kt26_view', $view);
+    // Keep the original assets for legacy Elementor project content.
+    $id = get_queried_object_id();
+    $legacy = $view === 'single' && !post_password_required($id)
+        && !get_field('kt26_description',$id) && get_post_meta($id,'_elementor_data',true);
+    if (!$legacy) {
+        remove_action('wp_enqueue_scripts','theratio_scripts');
+        remove_action('wp_enqueue_scripts','theratio_script_and_styles',1);
+        remove_action('wp_enqueue_scripts','theratio_preload_scripts');
+        remove_action('wp_body_open','theratio_add_preloader_body_open');
+        remove_filter('body_class','theratio_body_classes');
+        remove_action('wp_head','theratio_color_scheme');
+        remove_action('wp_head','theratio_change_typo');
+        remove_action('wp_footer','theratio_custom_back_to_top');
+    }
     add_action('wp_enqueue_scripts', function () {
+        wp_enqueue_script('kt26-menu',get_stylesheet_directory_uri().'/studio.js',[],filemtime(__DIR__.'/../studio.js'),true);
         wp_enqueue_style('kt26', get_stylesheet_directory_uri().'/studio.css', [], filemtime(__DIR__.'/../studio.css'));
     }, 100);
     return dirname(__DIR__).'/studio.php';

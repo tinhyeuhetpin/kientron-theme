@@ -19,8 +19,8 @@ add_action('acf/init', function () {
     foreach (['logo'=>'Logo','hero'=>'Ảnh trang chủ','story'=>'Ảnh câu chuyện','drawing'=>'Nền bản vẽ'] as $key=>$label) {
         $fields[] = $make($key,$label,'image',['return_format'=>'id']);
     }
-    foreach (['intro'=>'Lời mở đầu','history'=>'Câu chuyện','pitch'=>'Lời mời liên hệ','address'=>'Địa chỉ','phone'=>'Điện thoại','email'=>'Email','facebook'=>'Facebook URL','instagram'=>'Instagram URL','zalo'=>'Zalo URL','tagline'=>'Khẩu hiệu'] as $key=>$label) {
-        $fields[] = $make($key,$label,in_array($key,['intro','history','pitch'])?'textarea':(in_array($key,['facebook','instagram','zalo'])?'url':($key==='email'?'email':'text')));
+    foreach (['intro'=>'Lời mở đầu','history'=>'Câu chuyện','pitch'=>'Lời mời liên hệ','address'=>'Địa chỉ','phone'=>'Điện thoại','email'=>'Email','facebook'=>'Facebook URL','instagram'=>'Instagram URL','tiktok'=>'TikTok URL','zalo'=>'Zalo URL','tagline'=>'Khẩu hiệu'] as $key=>$label) {
+        $fields[] = $make($key,$label,in_array($key,['intro','history','pitch'])?'textarea':(in_array($key,['facebook','instagram','zalo','tiktok'])?'url':($key==='email'?'email':'text')));
     }
     foreach (['numbers'=>'Con số','services_list'=>'Dịch vụ','prices'=>'Bảng giá (ghi cả đơn vị)','steps'=>'Quy trình','principles'=>'Triết lý','values'=>'Giá trị cốt lõi'] as $k=>$label) {
         $fields[] = $make($k,$label,'repeater',['layout'=>'block','sub_fields'=>[
@@ -44,3 +44,4 @@ function kt26_form_id() {
 
 require __DIR__.'/inc/routing.php';
 if (is_admin()) require __DIR__.'/inc/status.php';
+require __DIR__.'/inc/render.php';
