@@ -37,27 +37,10 @@ add_action('acf/init', function () {
     ],'location'=>[[['param'=>'post_type','operator'=>'==','value'=>'ot_portfolio']]]]);
 });
 
-function kt26_opt($key) {
-    return get_field('kt26_'.$key,'option');
+function kt26_form_id() {
+    $id = (int) kt26_opt('form');
+    return $id && get_post_type($id) === 'wpcf7_contact_form' && get_post_status($id) === 'publish' ? $id : 0;
 }
 
-add_filter('template_include', function ($original) {
-    if (!function_exists('acf_add_options_page') || is_preview() || is_feed() || is_embed()) return $original;
-    $view = '';
-    if (is_page()) {
-        foreach (kt26_pages() as $key=>$label) {
-            if ((int) kt26_opt($key) === get_queried_object_id()) {
-                $view = $key;
-                break;
-            }
-        }
-    } elseif (is_singular('ot_portfolio') && kt26_opt('single')) {
-        $view = 'single';
-    }
-    if (!$view) return $original;
-    set_query_var('kt26_view',$view);
-    add_action('wp_enqueue_scripts', function () {
-        wp_enqueue_style('kt26',get_stylesheet_directory_uri().'/studio.css',[],filemtime(__DIR__.'/studio.css'));
-    },100);
-    return __DIR__.'/studio.php';
-}, 99);
+require __DIR__.'/inc/routing.php';
+if (is_admin()) require __DIR__.'/inc/status.php';

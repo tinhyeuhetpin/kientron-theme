@@ -1,0 +1,8 @@
+<label>Họ và tên [text* your-name autocomplete:name]</label>
+<label>Số điện thoại [tel* your-phone autocomplete:tel]</label>
+<div class="kt-choices">
+<label>Dịch vụ [select* service include_blank "Kiến trúc" "Nội thất" "Cảnh quan" "Giám sát thi công"]</label>
+<label>Loại công trình [select* building include_blank "Nhà ở" "Công trình dịch vụ" "Khác"]</label>
+</div>
+<label>Lời nhắn [textarea message 40x3]</label>
+[submit "Gửi thông tin"]

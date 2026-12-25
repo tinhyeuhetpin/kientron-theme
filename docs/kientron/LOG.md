@@ -10,3 +10,8 @@
 ## Mẫu ghi tiếp
 
 Ngày giờ GMT+7 | mã việc | SHA gốc | thay đổi và lý do | tệp/ID ảnh hưởng | lệnh thử và kết quả | bằng chứng | tồn đọng | hoàn tác | bước tiếp. Ghi SHA kết quả tại mục kế tiếp hoặc tham chiếu lịch sử Git.
+## 2026-12-25 13:47 GMT+7 | KT02 | từ 52a4ab6
+
+- Fetch, switch đúng nhánh sạch. Đọc mã và so sáu màn hình Canva. Thêm inc/routing.php, inc/status.php và mẫu form.txt. Giữ key ACF, bỏ qua ID trùng, archive trùng URL, preview và trang bài viết.
+- PHP 8.4 lint đạt. Kích hoạt trên WP 7.1 SQLite riêng, ACF Pro 6.5.0.1 đăng ký 29 trường, CF7 6.1.7. Kiểm tra kt26_mapping() trả 5 URL hợp lệ (ID thử 4–8), form 31, dự án 17–30, CPT/taxonomy thử. Chặn mail ra ngoài. Parent có notice bản dịch sớm cả trước khi bật child.
+- Chưa có staging/DB thật để sao lưu, kiểm tra URL và nhập liệu thật. Không đưa dữ liệu khách vào Git. Hoàn tác bằng bỏ gán và tắt single hoặc revert commit. Tiếp KT03.
