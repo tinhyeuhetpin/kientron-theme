@@ -1,0 +1,37 @@
+body.kt26{margin:0;color:#191919;font:16px/1.6 Arial,sans-serif;background:white}
+.kt26 :is(header,footer,section,article,div){box-sizing:border-box}
+.kt26 :is(h1,h2,h3){color:inherit;text-align:center;font:300 clamp(24px,2.6vw,44px)/1.2 Arial,sans-serif;margin:0 0 1em}
+.kt26 h2{text-transform:uppercase}
+.kt26 h3{font-size:20px;font-weight:bold}
+.kt26 a{color:inherit;text-decoration:none}
+.kt26 a:hover,.kt26 a:focus-visible{text-decoration:underline}
+.kt26>header,.kt26>footer,.kt26 .numbers,.kt26 .prices,.kt26 .principles,.kt26 .partners,.kt26 .contact,.kt26 .cta{background:#141414;color:#fff}
+.kt26>header,.kt26 nav,.kt26 .partners{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:1.6rem}
+.kt26>header{justify-content:space-between;padding:14px 6%;text-transform:uppercase;font-size:14px;background:black}
+.kt26>header img,.kt26>footer img,.kt26 .partners img{width:auto;height:55px;max-width:140px;object-fit:contain}
+.kt26 main{background:linear-gradient(#ffffffed,#ffffffed),var(--plan) center/cover}
+.kt26 section,.kt26>footer,.kt26 .partners{padding:5vw}
+.kt26 .hero,.kt26 .pair,.kt26 .tiles,.kt26>footer{display:grid;gap:2vw;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center}
+.kt26 .hero{grid-template-columns:37% 63%;gap:0;background:white}
+.kt26 .hero>div{padding:12%}
+.kt26 .hero h1{text-align:left;font-size:clamp(38px,4vw,76px);font-weight:700}
+.kt26 .cta{display:inline-block;padding:10px 25px;text-transform:uppercase}
+.kt26 main :is(.hero,.pair,.tiles) img{width:100%;height:auto;object-fit:cover}
+.kt26 .hero>img{aspect-ratio:1.4}
+.kt26 .tiles{grid-template-columns:repeat(4,minmax(0,1fr));text-align:center;align-items:start}
+.kt26 .list,.kt26 .numbers .tiles,.kt26 .principles .tiles,.kt26>footer{grid-template-columns:repeat(3,minmax(0,1fr))}
+.kt26 .list{margin:2rem auto}
+.kt26 .tiles a{position:relative;display:block}
+.kt26 .tiles a img{aspect-ratio:1;display:block}
+.kt26 .tiles a img+span{position:absolute;bottom:0;left:0;right:0;background:#000b;color:white;padding:12px}
+.kt26 .services_list article,.kt26 .contact>div:first-child{background:#f5f5f5;color:#111;padding:1rem}
+.kt26 .contact>div:first-child{border-radius:26px;padding:6%}
+.kt26 .services_list img,.kt26 .principles img,.kt26 .steps img{aspect-ratio:1.6;margin-bottom:18px}
+.kt26 .numbers p{font-size:3rem}
+.kt26 .prices .tiles,.kt26 .recent{display:block}
+.kt26 .prices article{display:flex;justify-content:space-between;border-bottom:1px solid #555;padding:1rem}
+.kt26 .prices article img{max-width:48px}
+.kt26>footer,.kt26 .recent{text-align:center;overflow-wrap:anywhere}
+.kt26 .contact :is(input,textarea,select){max-width:100%}
+@media(max-width:960px){.kt26 .tiles:not(.recent),.kt26 .list{grid-template-columns:repeat(2,minmax(0,1fr))}.kt26>header{justify-content:center}}
+@media(max-width:640px){.kt26 .hero,.kt26 .pair,.kt26 .tiles:not(.recent),.kt26>footer{grid-template-columns:100%;gap:24px}.kt26 nav{gap:12px;font-size:12px}.kt26 section{padding:36px 6%}.kt26 .prices article{display:block}.kt26 .contact{overflow-wrap:anywhere}}
