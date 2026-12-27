@@ -170,3 +170,11 @@ body.kt26{--ink:#151515;--pad:clamp(24px,5vw,106px);margin:0;background:white;co
 .kt26 .kt-inquiry .kt-choices{margin-bottom:1em}
 .kt26 .kt-bar .kt-brand img{width:3.8em;height:3.8em}
 .kt26 .kt-bar{padding-block:.35em}
+.kt26 .kt-grid:not(.kt-recent)>a:not(:has(img)){background:linear-gradient(125deg,#202020ee,#494949dd),var(--plan,none) center/cover}
+.kt26 .kt-grid:not(.kt-recent)>a:not(:has(img)) span{background:none;top:0;display:grid;align-content:center;text-align:center;font-weight:400;letter-spacing:.06em}
+.kt26 .kt-gallery:empty{display:none}
+.kt26 .kt-partners img,.kt26 .kt-brand img{max-width:100%;object-fit:contain}
+.kt26 .kt-description :is(iframe,video,figure){max-width:100%;margin-inline:0}
+.kt26 .kt-description table{display:block;overflow:auto}
+.kt26 .kt-contact .kt-choices select{min-width:0}
+@media(max-width:420px){.kt26 .kt-numbers h3{font-size:.7em}.kt26 .kt-prices article{gap:.55em}}

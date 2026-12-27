@@ -132,8 +132,8 @@ function kt26_backup_screen() {
     echo '<div class="wrap"><h1>Sao lưu và khôi phục cấu hình</h1>';
     kt26_show_log();
     echo '<p>Sao lưu các trường Studio dùng chung và thiết lập trang chủ trên website này. Khôi phục sẽ thay thế các giá trị đó. Ảnh đã nhập được giữ để tránh mất tệp đang dùng.</p>';
-    foreach (['manual'=>'Bản lưu thủ công','auto'=>'Trước lần thiết lập gần nhất'] as $slot=>$title) {
-        $backup = get_option('kt26_backup_'.$slot);
+    foreach (['manual'=>'Bản lưu thủ công','auto'=>'Trước lần thiết lập gần nhất','pending'=>'Trước lần thiết lập gián đoạn'] as $slot=>$title) {
+        $backup = get_option($slot === 'pending' ? 'kt26_pending' : 'kt26_backup_'.$slot);
         if (!$backup) continue;
         echo '<h2>'.esc_html($title.' · '.$backup['date']).'</h2><p>'.esc_html(implode(' · ',$backup['log'])).'</p>';
         kt26_form_start($slot);
@@ -184,7 +184,7 @@ function kt26_apply(&$backup, &$log) {
 
 add_action('admin_post_kt26_run', function () {
     $task = sanitize_key($_POST['task'] ?? '');
-    if (!current_user_can('manage_options') || !kt26_ready() || !in_array($task,['setup','save','auto','manual'],true)) wp_die('Không thể thực hiện',403);
+    if (!current_user_can('manage_options') || !kt26_ready() || !in_array($task,['setup','save','auto','manual','pending'],true)) wp_die('Không thể thực hiện',403);
     check_admin_referer('kt26_'.$task);
     if ($task !== 'save' && empty($_POST['confirm'])) wp_die('Cần xác nhận');
     if (!add_option('kt26_lock',time(),'','no')) {
@@ -198,14 +198,22 @@ add_action('admin_post_kt26_run', function () {
         if ($task === 'save' || $task === 'setup') {
             $backup = kt26_snapshot();
             $backup['date'] = current_time('mysql');
-            if ($task === 'setup') kt26_apply($backup,$log);
+            if ($task === 'setup') {
+                update_option('kt26_pending',$backup,false);
+                kt26_apply($backup,$log);
+            }
             else $log[] = 'Đã sao lưu';
             $backup['log'] = $log;
-            update_option('kt26_backup_'.($task === 'save' ? 'manual':'auto'),$backup,false);
+            $latest = kt26_snapshot();
+            if ($task === 'save' || $backup['created'] || $latest['fields'] != $backup['fields']
+                || $latest['front'] != $backup['front'] || $latest['mode'] !== $backup['mode']) {
+                update_option('kt26_backup_'.($task === 'save' ? 'manual':'auto'),$backup,false);
+            }
         } else {
-            $saved = get_option('kt26_backup_'.$task);
+            $saved = get_option($task === 'pending' ? 'kt26_pending' : 'kt26_backup_'.$task);
             if (!$saved) throw new RuntimeException('Không tìm thấy bản lưu');
             kt26_restore($saved);
+            if ($task === 'pending') delete_option('kt26_pending');
             $log[] = 'Đã khôi phục cấu hình';
         }
     } catch (Throwable $e) {
@@ -216,6 +224,7 @@ add_action('admin_post_kt26_run', function () {
             $log[] = 'Đã phục hồi cấu hình trước khi nhập';
         }
     } finally {
+        if ($task === 'setup') delete_option('kt26_pending');
         delete_option('kt26_lock');
     }
     set_transient('kt26_result_'.get_current_user_id(),compact('log','error')+['lines'=>$log],600);
