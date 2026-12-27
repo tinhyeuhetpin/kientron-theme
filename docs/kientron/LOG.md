@@ -38,3 +38,8 @@ Ngày giờ GMT+7 | mã việc | SHA gốc | thay đổi và lý do | tệp/ID �
 
 - GET trang chủ và 3 tài nguyên, đọc lại mã, seed và 3 ZIP. Xác nhận HTML cũ thiếu cả hai asset Studio. KT05 dùng lại options. Chi tiết và giả thuyết trong KT06-ROOT-CAUSE.md.
 - Không thay live. Hoàn tác revert tài liệu. Tiếp KT06B.
+
+## 2026-12-27 10:44 GMT+7 | KT06B | từ 4be8a54
+
+- Menu quản trị, 6 màn ACF giữ field key, nhận diện Page theo trang tĩnh, slug và tên, xem trước form và dự án. Xác nhận trước khi tạo hoặc gán, kiểm tra quyền, nonce, khóa và bản lưu.
+- PHP lint đạt. Chuẩn bị hai bộ WP mới tách hẳn SQLite cũ, chưa áp dụng cấu hình. Kiểm thử UI ở KT06F. Hoàn tác từ Sao lưu hoặc revert. Tiếp KT06C.

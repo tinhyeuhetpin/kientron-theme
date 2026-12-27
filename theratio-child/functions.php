@@ -7,7 +7,6 @@ function kt26_pages() {
 
 add_action('acf/init', function () {
     if (!function_exists('acf_add_options_page')) return;
-    acf_add_options_page(['page_title'=>'Kiến Tròn Studio','menu_slug'=>'kt26','capability'=>'manage_options','redirect'=>false]);
     $fields = [];
     $make = function ($name, $label, $type='text', $extra=[]) {
         return ['key'=>'field_kt26_'.$name,'name'=>'kt26_'.$name,'label'=>$label,'type'=>$type] + $extra;
@@ -31,7 +30,27 @@ add_action('acf/init', function () {
     $fields[] = $make('partners','Logo đối tác','gallery',['return_format'=>'id']);
     $fields[] = $make('featured','Dự án nổi bật','relationship',['post_type'=>['ot_portfolio'],'return_format'=>'id','max'=>4]);
     $fields[] = $make('form','Form liên hệ (Contact Form 7)','post_object',['post_type'=>['wpcf7_contact_form'],'allow_null'=>1,'return_format'=>'id']);
-    acf_add_local_field_group(['key'=>'group_kt26','title'=>'Cấu hình giao diện','fields'=>$fields,'location'=>[[['param'=>'options_page','operator'=>'==','value'=>'kt26']]]]);
+    $groups = [
+        'mapping'=>array_merge(array_keys(kt26_pages()),['single']),
+        'home'=>['hero','intro','numbers','partners','steps'],
+        'about'=>['story','history','principles','values'],
+        'services'=>['services_list','prices'],
+        'projects'=>['featured'],
+        'contact'=>['pitch','form','address','phone','email'],
+        'shared'=>['logo','drawing','tagline','facebook','instagram','zalo','tiktok'],
+    ];
+    $labels = kt26_pages() + ['shared'=>'Header và Footer','mapping'=>'Chọn trang'];
+    foreach ($groups as $section=>$keys) {
+        $slug = 'kt26-'.$section;
+        if ($section !== 'mapping') {
+            acf_add_options_page(['page_title'=>$labels[$section],'parent_slug'=>'kt26','menu_slug'=>$slug,'capability'=>'manage_options','redirect'=>false]);
+        }
+        $subset = array_values(array_filter($fields, function ($field) use ($keys) {
+            return in_array(substr($field['name'],5),$keys,true);
+        }));
+        acf_add_local_field_group(['key'=>'group_kt26_'.$section,'title'=>$labels[$section],'fields'=>$subset,
+            'location'=>[[['param'=>'options_page','operator'=>'==','value'=>$slug]]]]);
+    }
     acf_add_local_field_group(['key'=>'group_kt26_project','title'=>'Hồ sơ công trình','fields'=>[
         $make('designer','Đơn vị thiết kế'),$make('place','Địa điểm'),$make('description','Câu chuyện dự án','textarea'),$make('photos','Ảnh công trình','gallery',['return_format'=>'id'])
     ],'location'=>[[['param'=>'post_type','operator'=>'==','value'=>'ot_portfolio']]]]);
@@ -43,5 +62,8 @@ function kt26_form_id() {
 }
 
 require __DIR__.'/inc/routing.php';
-if (is_admin()) require __DIR__.'/inc/status.php';
+if (is_admin()) {
+    require __DIR__.'/inc/status.php';
+    require __DIR__.'/inc/admin.php';
+}
 require __DIR__.'/inc/render.php';

@@ -1,16 +1,18 @@
 <?php
 defined('ABSPATH') || exit;
 
-add_action('admin_menu', function () {
-    add_theme_page('Kiến Tròn', 'Kiến Tròn · Kiểm tra', 'manage_options', 'kt26-status', 'kt26_status');
-});
+function kt26_front_ready() {
+    $home = kt26_mapping()['home'];
+    return !$home['error'] && get_option('show_on_front') === 'page' && (int)get_option('page_on_front') === $home['id'];
+}
 
 add_action('admin_notices', function () {
-    if (current_user_can('manage_options') && !kt26_ready()) {
-        echo '<div class="notice notice-warning"><p>Kiến Tròn cần ACF Pro. Các URL đang dùng giao diện cũ.</p></div>';
+    if (!current_user_can('manage_options')) return;
+    if (!kt26_front_ready()) {
+        $reason = !kt26_ready() ? 'Cần kích hoạt ACF Pro' : (kt26_mapping()['home']['error'] ?: 'Trang chủ tĩnh chưa khớp');
+        echo '<div class="notice notice-warning"><p><strong>Kiến Tròn Studio · '.esc_html($reason).'</strong> — Trang chủ có thể vẫn dùng giao diện cũ. <a href="'.esc_url(kt26_admin_link('setup')).'">Thiết lập giao diện Kiến Tròn</a></p></div>';
     }
 });
-
 function kt26_status() {
     if (!current_user_can('manage_options')) return;
     echo '<div class="wrap"><h1>Kiểm tra Kiến Tròn</h1>';
@@ -43,5 +45,11 @@ function kt26_status() {
 }
 
 function kt26_option_fields() {
-    return kt26_ready() ? (array) acf_get_fields('group_kt26') : [];
+    $fields = [];
+    if (kt26_ready()) {
+        foreach (array_merge(['mapping','shared'],array_keys(kt26_pages())) as $section) {
+            $fields = array_merge($fields,acf_get_fields('group_kt26_'.$section) ?: []);
+        }
+    }
+    return $fields;
 }
