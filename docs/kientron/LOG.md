@@ -48,3 +48,8 @@ Ngày giờ GMT+7 | mã việc | SHA gốc | thay đổi và lý do | tệp/ID �
 
 - Gói riêng dist/kientron-demo-import-1.2.0.zip, 7 PNG, nội dung Canva và form. Đối chiếu SHA256 trước khi đọc, tái sử dụng attachment theo hash. Giữ trường đã có, cho phép chọn nhóm. Không gán ID thử. Tạo công trình hoặc CF7 chỉ khi chọn riêng.
 - Lint PHP đạt. SHA256 7F292588197FCB7CEE830A27335C976CD5CD4DF6E3C4698057C5FC2B3B791C49. Hoàn tác qua bản lưu, giữ ảnh để tái sử dụng. Tiếp KT06D.
+
+## 2026-12-27 10:46 GMT+7 | KT06D | từ 9c556ab
+
+- Nâng ưu tiên chọn template, chỉ bỏ qua Elementor preview của người được sửa. Cảnh báo cấu hình sai, thiếu nội dung. Thêm nút đọc trang chủ không cookie để đối chiếu lớp body và liên kết hai tệp Studio.
+- PHP lint và node --check đạt. Không sửa parent hay tắt Elementor toàn site. Hoàn tác revert. Tiếp kiểm thử giao diện và cài đặt.

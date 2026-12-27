@@ -11,11 +11,23 @@ add_action('admin_notices', function () {
     if (!kt26_front_ready()) {
         $reason = !kt26_ready() ? 'Cần kích hoạt ACF Pro' : (kt26_mapping()['home']['error'] ?: 'Trang chủ tĩnh chưa khớp');
         echo '<div class="notice notice-warning"><p><strong>Kiến Tròn Studio · '.esc_html($reason).'</strong> — Trang chủ có thể vẫn dùng giao diện cũ. <a href="'.esc_url(kt26_admin_link('setup')).'">Thiết lập giao diện Kiến Tròn</a></p></div>';
+    } elseif (!kt26_opt('intro') && !kt26_opt('hero')) {
+        echo '<div class="notice notice-warning"><p>Studio đã gán trang chủ nhưng thiếu lời mở đầu và ảnh. <a href="'.esc_url(kt26_admin_link('setup')).'">Nhập nội dung mẫu</a></p></div>';
+    } else {
+        foreach (kt26_mapping() as $page) {
+            if ($page['id'] && $page['error']) {
+                echo '<div class="notice notice-warning"><p>Kiến Tròn · '.esc_html($page['error']).' <a href="'.esc_url(kt26_admin_link('status')).'">Kiểm tra hệ thống</a></p></div>';
+                break;
+            }
+        }
     }
 });
 function kt26_status() {
     if (!current_user_can('manage_options')) return;
     echo '<div class="wrap"><h1>Kiểm tra Kiến Tròn</h1>';
+    wp_enqueue_script('kt26-status',get_stylesheet_directory_uri().'/status.js',[],'1.2.0',true);
+    echo '<p>Trang chủ thực tế #'.(int)get_option('page_on_front').' · Trang bài viết #'.(int)get_option('page_for_posts').' · '.esc_html(get_option('show_on_front')).'</p>';
+    echo '<button type="button" class="button" id="kt26-verify" data-url="'.esc_url(home_url('/')).'">Kiểm tra HTML khách</button> <span id="kt26-result" role="status"></span>';
     $map = kt26_mapping();
     $checks = [
         'ACF Pro' => kt26_ready(),

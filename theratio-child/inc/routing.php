@@ -37,7 +37,7 @@ function kt26_mapping() {
 }
 
 function kt26_view() {
-    if (!kt26_ready() || is_preview() || is_feed() || is_embed() || is_404() || isset($_GET['elementor-preview'])) {
+    if (!kt26_ready() || is_preview() || is_feed() || is_embed() || is_404() || (isset($_GET['elementor-preview']) && current_user_can('edit_post',get_queried_object_id()))) {
         return '';
     }
     if (is_singular('ot_portfolio') && kt26_opt('single')) {
@@ -72,6 +72,6 @@ add_filter('template_include', function ($original) {
     add_action('wp_enqueue_scripts', function () {
         wp_enqueue_script('kt26-menu',get_stylesheet_directory_uri().'/studio.js',[],filemtime(__DIR__.'/../studio.js'),true);
         wp_enqueue_style('kt26', get_stylesheet_directory_uri().'/studio.css', [], filemtime(__DIR__.'/../studio.css'));
-    }, 100);
+    }, 999);
     return dirname(__DIR__).'/studio.php';
-}, 99);
+}, 999);
