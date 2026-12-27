@@ -63,3 +63,8 @@ Ngày giờ GMT+7 | mã việc | SHA gốc | thay đổi và lý do | tệp/ID �
 
 - Cài bằng WP Admin trong ba database độc lập A, B và F. Sửa chọn lại form khi bản cũ ở thùng rác. Tải lại ZIP trên A/B và cài ZIP cuối trên F mới. So 22/22 tệp ZIP với F/B. Đổi ACF, chạy lại, từ chối ZIP sai và khôi phục đã kiểm chứng. B giữ 17/17 bản ghi. CF7 kiểm tra invalid và sent với mail bị chặn.
 - Chi tiết KT06-TEST-REPORT.md và KT06-INSTALL.md. Không có staging C hoặc SMTP thật. Hoàn tác theo hướng dẫn. Tiếp KT06G.
+
+## 2026-12-27 11:01 GMT+7 | KT06G | từ 289dcf1
+
+- Đã kiểm tra đọc lại cả ba ZIP. dist/theratio-child-1.2.0.zip (22 tệp, SHA256 66D83D8A2E74A157626E77E036661A5BA71F4250682F4C96BEF3EC0FAB011ACF), kientron-demo-import-1.2.0.zip (9 tệp, SHA256 7F292588197FCB7CEE830A27335C976CD5CD4DF6E3C4698057C5FC2B3B791C49), KT06-QA.zip (198 tệp, SHA256 A33CFB823450FE92D8F7CAB56A7D9A237F8E778C9360E0CB160E550653C497E6). Kèm KT06-INSTALLATION-GUIDE.md và KT06-CHANGELOG.md. Lưu riêng ở dist để tránh đưa dữ liệu khách lên Git.
+- Giữ bộ KT04/05. Dừng các máy chủ cục bộ sau thử. Hoàn tác theo KT06-INSTALL.md. Chờ duyệt và staging, không merge hoặc deploy.
