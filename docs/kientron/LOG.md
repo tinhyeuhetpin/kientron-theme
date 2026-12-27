@@ -43,3 +43,8 @@ Ngày giờ GMT+7 | mã việc | SHA gốc | thay đổi và lý do | tệp/ID �
 
 - Menu quản trị, 6 màn ACF giữ field key, nhận diện Page theo trang tĩnh, slug và tên, xem trước form và dự án. Xác nhận trước khi tạo hoặc gán, kiểm tra quyền, nonce, khóa và bản lưu.
 - PHP lint đạt. Chuẩn bị hai bộ WP mới tách hẳn SQLite cũ, chưa áp dụng cấu hình. Kiểm thử UI ở KT06F. Hoàn tác từ Sao lưu hoặc revert. Tiếp KT06C.
+
+## 2026-12-27 10:45 GMT+7 | KT06C | từ fd24c9e
+
+- Gói riêng dist/kientron-demo-import-1.2.0.zip, 7 PNG, nội dung Canva và form. Đối chiếu SHA256 trước khi đọc, tái sử dụng attachment theo hash. Giữ trường đã có, cho phép chọn nhóm. Không gán ID thử. Tạo công trình hoặc CF7 chỉ khi chọn riêng.
+- Lint PHP đạt. SHA256 7F292588197FCB7CEE830A27335C976CD5CD4DF6E3C4698057C5FC2B3B791C49. Hoàn tác qua bản lưu, giữ ảnh để tái sử dụng. Tiếp KT06D.

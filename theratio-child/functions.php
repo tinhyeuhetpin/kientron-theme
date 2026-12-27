@@ -65,5 +65,6 @@ require __DIR__.'/inc/routing.php';
 if (is_admin()) {
     require __DIR__.'/inc/status.php';
     require __DIR__.'/inc/admin.php';
+    require __DIR__.'/inc/import.php';
 }
 require __DIR__.'/inc/render.php';
