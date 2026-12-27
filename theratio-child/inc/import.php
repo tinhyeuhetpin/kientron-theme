@@ -24,8 +24,8 @@ add_action('kt26_import_controls', function () {
     if (post_type_exists('ot_portfolio') && !kt26_existing('ot_portfolio',['publish','draft','pending','private','future'])) {
         echo '<p><label><input type="checkbox" name="canva_projects" value="1"> Website chưa có dự án. Tôi đã đối chiếu ảnh và đồng ý xuất bản bốn công trình theo danh sách Canva (Nhà chị Trang, Kim Đồng House, Tân Hội House, Chill Villa). Chỉ chọn khi đã xác nhận đúng tên và ảnh.</label></p>';
     }
-    if (class_exists('WPCF7_ContactForm') && !get_page_by_path('kien-tron-studio',OBJECT,'wpcf7_contact_form')) {
-        echo '<p><label><input type="checkbox" name="new_form" value="1"> Tạo form Kiến Tròn Studio theo mẫu thay cho lựa chọn trên. Không sửa form cũ. Kiểm tra địa chỉ nhận trong CF7 trước khi sử dụng.</label></p>';
+    if (class_exists('WPCF7_ContactForm')) {
+        echo '<p><label><input type="checkbox" name="new_form" value="1"> Dùng form Kiến Tròn Studio thay cho lựa chọn trên. Tạo theo mẫu nếu chưa có form cùng tên đang xuất bản. Không sửa form cũ. Kiểm tra địa chỉ nhận trong CF7 trước khi sử dụng.</label></p>';
     }
     if (!class_exists('ZipArchive')) echo '<p>Máy chủ cần bật PHP ZipArchive để nhập gói.</p>';
 });

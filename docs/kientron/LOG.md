@@ -58,3 +58,8 @@ Ngày giờ GMT+7 | mã việc | SHA gốc | thay đổi và lý do | tệp/ID �
 
 - Đóng ZIP ứng viên 1.2.0 trước KT06F. Cải thiện ô thiếu ảnh, giới hạn logo và nội dung nhúng, giữ bản phục hồi khi chạy lại không có thay đổi. Cài WP Admin trước khi chụp, ghi chi tiết KT06F.
 - Xem 96 ảnh A/B qua bảng ảnh theo trang, đối chiếu 24 ảnh KT04. Mỗi site có 6 trang × 8 chiều rộng, không tràn, không lỗi console ứng dụng hoặc tài nguyên HTTP 4xx trong ma trận. B có 10 dự án công khai và 1 nháp, sửa kỳ vọng trang 2 từ 2 xuống 1 sau khi đối chiếu WP Admin. Giữ dự án thiếu ảnh ở dạng thẻ tên. Script kt06-matrix.cjs dành cho hai môi trường thử. Hoàn tác revert. Tiếp KT06F.
+
+## 2026-12-27 11:01 GMT+7 | KT06F | từ 21fb01f
+
+- Cài bằng WP Admin trong ba database độc lập A, B và F. Sửa chọn lại form khi bản cũ ở thùng rác. Tải lại ZIP trên A/B và cài ZIP cuối trên F mới. So 22/22 tệp ZIP với F/B. Đổi ACF, chạy lại, từ chối ZIP sai và khôi phục đã kiểm chứng. B giữ 17/17 bản ghi. CF7 kiểm tra invalid và sent với mail bị chặn.
+- Chi tiết KT06-TEST-REPORT.md và KT06-INSTALL.md. Không có staging C hoặc SMTP thật. Hoàn tác theo hướng dẫn. Tiếp KT06G.

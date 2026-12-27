@@ -26,7 +26,10 @@ const out=__dirname+'/evidence/'+site+'/'; fs.mkdirSync(out,{recursive:true});
    await p.evaluate(()=>{for(const img of document.images) img.loading='eager'});
    for(const width of [360,390,768,1024,1280,1366,1440,1920]){
      await p.setViewportSize({width,height:width<1000?844:900});
-     await p.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.images].map(img=>img.decode()))});
+     await p.evaluate(()=>document.fonts.ready);
+     // A viewport change can invalidate a pending decode when srcset switches.
+     await p.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+     await p.waitForFunction(()=>[...document.images].every(img=>img.complete && img.naturalWidth>0));
      const stats=await p.evaluate(()=>{
        const el=s=>document.querySelector(s);
        return {overflow:document.documentElement.scrollWidth-innerWidth,font:getComputedStyle(document.body).fontFamily,logo:el('.kt-brand img')?.offsetHeight,partner:el('.kt-partners img')?.offsetHeight,
