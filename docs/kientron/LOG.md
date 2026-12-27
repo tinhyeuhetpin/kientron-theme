@@ -33,3 +33,8 @@ Ngày giờ GMT+7 | mã việc | SHA gốc | thay đổi và lý do | tệp/ID �
 - style.css phiên bản 1.1.0. git archive cây đã stage chỉ lấy theratio-child/ (18 tệp), dist/theratio-child-1.1.0.zip, SHA256 E95FDB9D4250683436D9A2107C886E9C64E7C54122447AABF83234EAFA86623D. Không kèm parent, plugin, dữ liệu hay asset khách. Tư liệu Canva riêng và bằng chứng chỉ lưu cục bộ.
 - Chuyển sang parent, đưa child thử ra ngoài, cài ZIP bằng Theme_Upgrader và bật lại trên WP 7.1 cục bộ. Kiểm tra checksum URL, post_content và ID ảnh của các bản ghi mẫu trước/sau giống nhau. 6 view khách 200 đúng kt26, Page 9 vẫn mẫu cũ, check-routing đạt 10/10. Có cảnh báo kiểm tra cập nhật WordPress.org do môi trường thử chặn mạng ngoài.
 - Cần Theratio, ACF Pro, plugin cung cấp ot_portfolio và portfolio_cat, CF7 cho form. Kích hoạt không tự nhập dữ liệu. Gán 5 Page có sẵn ở Kiến Tròn Studio, chọn trang tĩnh, đối chiếu Giao diện → Kiến Tròn · Kiểm tra trước khi bật chi tiết. Chưa nghiệm thu staging. Hoàn tác theo PLAN. Không merge main hoặc đưa lên production.
+
+## 2026-12-27 10:42 GMT+7 | KT06A | từ f3595fd
+
+- GET trang chủ và 3 tài nguyên, đọc lại mã, seed và 3 ZIP. Xác nhận HTML cũ thiếu cả hai asset Studio. KT05 dùng lại options. Chi tiết và giả thuyết trong KT06-ROOT-CAUSE.md.
+- Không thay live. Hoàn tác revert tài liệu. Tiếp KT06B.
