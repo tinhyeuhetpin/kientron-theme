@@ -1,0 +1,10 @@
+body.kt26.kt-projects #kt-main>section{padding-inline:6.5vw}
+body.kt26.kt-projects h1:after{content:"";display:block;width:1.7em;margin:.35em auto 0;border-bottom:2px dotted #444}
+body.kt26.kt-projects .kt-filter{column-gap:clamp(1.2em,4vw,5em);font-weight:600;color:#545454}
+body.kt26.kt-projects .kt-grid.kt-list{gap:2.2vw}
+body.kt26.kt-projects .kt-list span{display:flex;align-items:center;gap:1.6em;min-height:16%;background:#151515;padding:.85em 5%;letter-spacing:.08em;font-size:clamp(12px,.92vw,20px)}
+body.kt26.kt-projects .kt-list b{font-weight:600}
+body.kt26.kt-projects .kt-list em{font-style:normal;font-weight:500;color:#f5662d;white-space:nowrap}
+@media(prefers-reduced-motion:no-preference){body.kt26.kt-projects .kt-list span{transition:transform .3s}}
+@media(any-pointer:coarse){body.kt26.kt-projects .kt-list a:has(img) span{transform:none}}
+@media(max-width:760px){body.kt26.kt-projects .kt-grid.kt-list{gap:1.3em}}

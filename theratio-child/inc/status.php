@@ -59,7 +59,7 @@ function kt26_status() {
     }
     echo '</tbody></table><h2>Trường còn trống</h2>';
     foreach (kt26_option_fields() as $field) {
-        if (!get_field($field['name'], 'option')) echo '<p>'.esc_html($field['label']).'</p>';
+        if (!in_array($field['type'],['true_false','number'],true) && !get_field($field['key'], 'option')) echo '<p>'.esc_html($field['label']).'</p>';
     }
     echo '<p>Kiểm tra URL bằng cửa sổ khách, tìm body.kt26 trong mã HTML. Bản xem trước giữ giao diện cũ. Nếu kết quả khác bảng trên, kiểm tra đường dẫn tĩnh, mẫu Elementor, cache trang và CDN.</p></div>';
 }

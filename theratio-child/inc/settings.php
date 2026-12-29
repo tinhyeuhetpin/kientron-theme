@@ -48,7 +48,7 @@ function kt26_config($group) {
     $settings = [];
     foreach (kt26_controls()[$group][2] as $name=>$spec) {
         $default = $spec[1];
-        $value = kt26_opt($group.'_'.$name);
+        $value = get_field('field_kt26_'.$group.'_'.$name,'option');
         if ($value === null || $value === '') $value = $default;
         if (is_bool($default)) $value = (bool)$value;
         elseif (is_int($default)) $value = is_numeric($value) ? min($spec[4],max($spec[3],(int)$value)) : $default;

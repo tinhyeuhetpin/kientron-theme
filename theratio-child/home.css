@@ -1,0 +1,10 @@
+body.kt26 .kt-slider{position:relative;overflow:hidden;align-self:stretch;min-height:44vw;touch-action:pan-y pinch-zoom;background:#eee}
+body.kt26 .kt-slider a{overflow:hidden;position:absolute;inset:0;outline-offset:-4px}
+body.kt26 .kt-slider a[inert]{transform:translateX(100%);pointer-events:none}
+body.kt26 .kt-slider img{width:100%;height:100%}
+body.kt26 .kt-slider>div{z-index:2;position:absolute;bottom:1%;right:2%;display:flex}
+body.kt26 .kt-slider button{width:44px;height:44px;cursor:pointer;background:none;color:white;border:0;text-shadow:0 1px 4px black}
+body.kt26 .kt-slider button:empty:after{display:block;content:"";height:3px;background:white;opacity:.5;box-shadow:0 1px 3px #0006}
+body.kt26 .kt-slider button[aria-current]:after{opacity:1}
+@media(max-width:760px){body.kt26 .kt-slider{order:2;min-height:70vw}}
+@media(prefers-reduced-motion:reduce){body.kt26 .kt-slider button:first-child{display:none}}

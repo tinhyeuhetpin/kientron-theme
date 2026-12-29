@@ -3,19 +3,20 @@ defined('ABSPATH') || exit;
 
 function kt26_open_demo($file, &$version) {
     $versions = [
+        '1ff2d7df56a96ccec7e4236ad9c8c80de9c7b3c9cc0e52f532d5ddd84705429f'=>'1.4.0',
         '7f292588197fcb7cee830a27335c976cd5cd4df6e3c4698057c5fc2b3b791c49'=>'1.2.0',
         'ba95a217b71b9a0239bd938ea139c42038faf3f9e1b661775543bf056ee8ffce'=>'1.3.0',
     ];
     if (!current_user_can('upload_files') || !class_exists('ZipArchive')) throw new RuntimeException('Kiểm tra quyền tải tệp và PHP ZipArchive');
     if (!empty($file['error']) || empty($file['tmp_name']) || !is_uploaded_file($file['tmp_name'])
         || !($version = $versions[hash_file('sha256',$file['tmp_name'])] ?? null)) {
-        throw new RuntimeException('Cần ZIP gốc 1.2.0 hoặc 1.3.0 và đủ dung lượng tải lên.');
+        throw new RuntimeException('Cần ZIP gốc 1.2.0, 1.3.0 hoặc 1.4.0 và đủ dung lượng tải lên.');
     }
     $zip = new ZipArchive();
     if ($zip->open($file['tmp_name']) !== true) throw new RuntimeException('Không thể đọc ZIP');
     $sizes = ['drawing'=>[1599,1066,3],'hero'=>[1599,1052,18],'logo'=>[150,150,3],
         'nha-chi-trang'=>[800,450,3],'project-3'=>[800,601,2],'project-4'=>[800,450,18],'story'=>[800,800,3]];
-    if ($version === '1.3.0') {
+    if ($version !== '1.2.0') {
         foreach (kt26_service_titles() as $i=>$title) $sizes['service-'.$i] = [434,236,IMAGETYPE_PNG];
     }
     foreach ($sizes as $name=>$size) {
@@ -49,7 +50,7 @@ function kt26_image_options($rows) {
 
 function kt26_image_form() {
     if (!kt26_opt('services_list') || !current_user_can('upload_files')) return;
-    echo '<h2 id="kt-images">Chỉ cập nhật ảnh dịch vụ</h2><p>Chọn gói 1.3.0 và đánh dấu từng ảnh muốn thay. Bỏ qua tên không khớp hoặc trùng. Giữ nguyên nội dung và thiết lập trang.</p>';
+    echo '<h2 id="kt-images">Chỉ cập nhật ảnh dịch vụ</h2><p>Chọn gói 1.3.0 hoặc 1.4.0 và đánh dấu từng ảnh muốn thay. Bỏ qua tên không khớp hoặc trùng. Giữ nguyên nội dung và thiết lập trang.</p>';
     kt26_form_start('images');
     echo '<input type="file" name="images_zip" required accept=".zip">
         <div aria-live="polite"></div><label><input type="checkbox" name="confirm" required value="1"> Xác nhận thay ảnh đã chọn</label>';
@@ -62,7 +63,7 @@ add_action('wp_ajax_kt26_preview',function () {
     if (!current_user_can('manage_options') || !kt26_ready()) wp_die('',403);
     try {
         $zip = kt26_open_demo($_FILES['images_zip'] ?? [],$version);
-        if ($version !== '1.3.0') throw new RuntimeException('Chỉ gói 1.3.0 có ảnh dịch vụ mới.');
+        if ($version === '1.2.0') throw new RuntimeException('Chỉ gói 1.3.0 và 1.4.0 có ảnh dịch vụ mới.');
         $options = kt26_image_options(get_field('field_kt26_services_list','option',false));
         if (!$options) throw new RuntimeException('Không có dịch vụ khớp duy nhất.');
         $html = '';
@@ -85,7 +86,7 @@ function kt26_update_images($backup,&$log) {
     $selected = array_intersect_key($options,array_flip(array_filter((array)($_POST['photos'] ?? []),'is_string')));
     if (!$selected) throw new RuntimeException('Chọn ảnh hợp lệ sau khi xem trước.');
     $zip = kt26_open_demo($_FILES['images_zip'] ?? [],$version);
-    if ($version !== '1.3.0') throw new RuntimeException('Cần ZIP 1.3.0.');
+    if ($version === '1.2.0') throw new RuntimeException('Cần ZIP 1.3.0 hoặc 1.4.0.');
     require_once ABSPATH.'wp-admin/includes/media.php';
     require_once ABSPATH.'wp-admin/includes/image.php';
     require_once ABSPATH.'wp-admin/includes/file.php';

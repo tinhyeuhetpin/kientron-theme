@@ -70,9 +70,16 @@ add_filter('template_include', function ($original) {
         remove_action('wp_head','theratio_change_typo');
         remove_action('wp_footer','theratio_custom_back_to_top');
     }
-    add_action('wp_enqueue_scripts', function () {
+    add_action('wp_enqueue_scripts', function () use ($view) {
         wp_enqueue_script('kt26-menu',get_stylesheet_directory_uri().'/studio.js',[],filemtime(__DIR__.'/../studio.js'),true);
         wp_enqueue_style('kt26', get_stylesheet_directory_uri().'/studio.css', [], filemtime(__DIR__.'/../studio.css'));
+        $dir = get_stylesheet_directory_uri();
+        if (in_array($view,['home','about','projects'],true)) {
+            wp_enqueue_style('kt26-'.$view,$dir.'/'.$view.'.css',['kt26'],filemtime(__DIR__.'/../'.$view.'.css'));
+        }
+        if (in_array($view,['home','about'],true)) {
+            wp_enqueue_script('kt26-'.$view,$dir.'/'.$view.'.js',['kt26-menu'],filemtime(__DIR__.'/../'.$view.'.js'),true);
+        }
     }, 999);
     return dirname(__DIR__).'/studio.php';
 }, 999);

@@ -123,3 +123,7 @@ Ngày giờ GMT+7 | mã việc | SHA gốc | thay đổi và lý do | tệp/ID �
 ## 2026-12-29 22:32 GMT+7 | KT08G | từ 515f491
 
 - Bỏ sắp tên tự động. project_filters với filter_term và filter_label trong functions. render, status và grid giữ ID, URL, phân trang. CSS chỉ áp thanh CTA lên danh sách. PHP -l đạt. Kiểm thử tích hợp tại KT08I. Hoàn tác theo KT08-UPGRADE.md hoặc revert KT08G.
+
+## 2026-12-29 22:32 GMT+7 | KT08H | từ 2465f2e
+
+- Tách home, about, projects. routing chỉ tải theo trang. admin phân biệt 0 và chưa lưu, import settings.json theo nhóm, giữ ZIP 1.2 và 1.3. PHP -l và node --check đạt. Bộ tạo kt08-package.php giữ nguyên các ảnh, không mang ID danh mục giữa site. Kiểm thử tích hợp tại KT08I. Hoàn tác theo KT08-UPGRADE.md hoặc revert KT08H.

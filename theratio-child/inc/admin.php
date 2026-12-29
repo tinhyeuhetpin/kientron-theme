@@ -106,7 +106,11 @@ function kt26_show_log() {
 function kt26_snapshot() {
     $data = ['front'=>get_option('page_on_front'),'mode'=>get_option('show_on_front'),'fields'=>[],'created'=>[],'log'=>[]];
     foreach (kt26_option_fields() as $field) {
-        $data['fields'][$field['key']] = get_field($field['key'],'option',false);
+        $data['fields'][$field['key']] = acf_get_metadata('options',$field['name']) === null
+            ? null : get_field($field['key'],'option',false);
+        if ($field['type']==='true_false' && $data['fields'][$field['key']] !== null) {
+            $data['fields'][$field['key']] = (int)$data['fields'][$field['key']];
+        }
     }
     return $data;
 }

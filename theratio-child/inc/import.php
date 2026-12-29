@@ -17,7 +17,7 @@ function kt26_sections() {
 
 add_action('kt26_import_controls', function () {
     echo '<h2>2. Nhập giao diện mẫu giống bản bàn giao</h2>
-    <p>Không chọn tệp để chỉ thiết lập trang. Gói kientron-demo-import-1.3.0.zip chứa ảnh và nội dung theo Canva. Mặc định giữ dữ liệu hiện có, chỉ điền trường trống trong mục được chọn.</p>
+    <p>Không chọn tệp để chỉ thiết lập trang. Gói kientron-demo-import-1.4.0.zip chứa ảnh và nội dung theo Canva. Mặc định giữ dữ liệu hiện có, chỉ điền trường trống trong mục được chọn.</p>
     <input type="file" name="demo" accept=".zip">';
     foreach (kt26_sections() as $key=>$section) {
         echo '<p><label><input type="checkbox" name="sections[]" value="'.esc_attr($key).'" checked> '.esc_html($section[0]).'</label></p>';
@@ -137,7 +137,7 @@ add_action('kt26_before_apply',function (&$backup,&$log,&$form) {
                     foreach ($value as $i=>$row) {
                         $value[$i] = [];
                         foreach ($row as $sub=>$text) $value[$i]['field_'.$sub] = $text;
-                        if ($key === 'services_list' && $version === '1.3.0') {
+                        if ($key === 'services_list' && $version !== '1.2.0') {
                             $value[$i][$field.'_image'] = kt26_import_image($zip,'service-'.$i,$log);
                         } elseif ($key === 'services_list' || $key === 'principles') {
                             $value[$i][$field.'_image'] = $photo($i);
@@ -148,6 +148,20 @@ add_action('kt26_before_apply',function (&$backup,&$log,&$form) {
             update_field($field,$value,'option');
             if (!get_field($field,'option',false)) throw new RuntimeException('Không lưu được '.$key);
             $count++;
+        }
+    }
+    if ($version === '1.4.0') {
+        $demo = json_decode($zip->getFromName('settings.json'),true);
+        foreach (kt26_controls() as $group=>[$page,$title,$specs]) {
+            $section = $page === 'shared' ? 'brand' : $page;
+            if (!in_array($section,(array)($_POST['sections'] ?? []),true)) continue;
+            foreach ($specs as $key=>$spec) {
+                $name = $group.'_'.$key;
+                $field = 'field_kt26_'.$name;
+                if (isset($backup['fields'][$field]) && empty($_POST['replace'])) continue;
+                update_field($field,$demo[$name],'option');
+                $count++;
+            }
         }
     }
     if (!empty($_POST['new_form'])) $form = kt26_create_form($zip,$backup);
