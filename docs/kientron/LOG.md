@@ -103,3 +103,7 @@ Ngày giờ GMT+7 | mã việc | SHA gốc | thay đổi và lý do | tệp/ID �
 ## 2026-12-29 22:29 GMT+7 | KT08B | từ 22ae4b5
 
 - Thay nảy cố định bằng service effect, lift, duration, shadow, zoom. CSS và cards.php giữ vùng hover cố định, không thay ảnh. PHP -l đạt. Kiểm thử tích hợp tại KT08I. Hoàn tác theo KT08-UPGRADE.md hoặc revert KT08B.
+
+## 2026-12-29 22:29 GMT+7 | KT08C | từ 7808350
+
+- Thay cuộn tự động bằng hai pha đảo chiều và khóa thao tác chồng. about.php, studio.js/css và letter_duration. PHP -l, node --check đạt. Kiểm thử tích hợp tại KT08I. Hoàn tác theo KT08-UPGRADE.md hoặc revert KT08C.

@@ -190,7 +190,7 @@ body.kt26 .kt-story{background:white}
 body.kt26 .kt-letter{width:min(100%,560px)}
 body.kt26 .kt-letter summary{text-align:center;font-size:.9rem;font-weight:600}
 body.kt26 .kt-envelope{display:block;position:relative;width:min(100%,360px);margin:0 auto 36px;filter:drop-shadow(0 18px 14px #31231447);--grain:repeating-linear-gradient(135deg,#58422703 0 1px,transparent 1px 3px)}
-body.kt26 .kt-paper{display:block;width:90%;margin:auto;padding:9% 3% 13%;text-transform:uppercase;background:var(--grain),#f4efe6;border-radius:4px;line-height:1.23}
+body.kt26 .kt-paper{position:relative;display:block;width:90%;margin:auto;padding:9% 3% 13%;text-transform:uppercase;background:var(--grain),#f4efe6;border-radius:4px;line-height:1.23}
 body.kt26 .kt-paper img{width:2.5em;height:2.5em;object-fit:contain;filter:grayscale(1);margin:0 auto .55em}
 body.kt26 .kt-invert img{filter:grayscale(1) invert(1);mix-blend-mode:multiply;opacity:.8}
 body.kt26 .kt-paper small{color:#bc4920;font-size:.65em;margin-bottom:.7em}
@@ -250,4 +250,22 @@ body.kt26 [data-motion=bounce] article:hover .kt-lift{transition-timing-function
 body.kt26 [data-motion=zoom] article:hover .kt-lift{transform:scale(var(--scale))}
 body.kt26 [data-motion=lift-zoom] article:hover .kt-lift{transform:translateY(var(--up)) scale(var(--scale))}
 body.kt26 [data-motion=image-zoom] article:hover img{transform:scale(var(--scale))}
+}
+
+body.kt26 .kt-story>div:has(.kt-letter[open]){align-items:start}
+body.kt26 .kt-envelope-back{position:absolute;inset:auto 0 0;padding-top:68%;background:#c9bfae}
+body.kt26 .kt-fold{position:relative}
+body.kt26 .kt-letter[open] .kt-envelope-back{display:none}
+body.kt26 .kt-letter[open] p:first-letter{float:left;color:#af3927;font-size:3.1em;line-height:1;padding-right:.12em}
+body.kt26 .kt-letter button{display:block;margin:1em auto 0;background:none;border:none;color:#923b26;cursor:pointer;font:inherit}
+body.kt26 .kt-letter button[hidden]{display:none}
+body.kt26 .kt-letter[open] .kt-paper{text-align:left;display:flow-root}
+body.kt26 .kt-letter[open] .kt-paper img{float:left;margin-right:1em}
+body.kt26 .kt-letter[open] .kt-paper small{text-align:left}
+body.kt26 .kt-letter[open] .kt-envelope{width:100%}
+body.kt26 .kt-letter[open]{width:100%}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+body.kt26 .kt-letter:not([open],[data-duration="0"]) :is(.kt-paper,.kt-envelope){transition:transform .38s,filter .38s}
+body.kt26 .kt-letter:not([open],[data-duration="0"]) summary:hover .kt-paper{transform:translateY(-13%)}
+body.kt26 .kt-letter:not([open],[data-duration="0"]) summary:hover .kt-envelope{transform:translateY(-4px);filter:drop-shadow(0 23px 16px #31231455)}
 }

@@ -126,8 +126,56 @@ document.querySelectorAll('.kt-slider').forEach(root => {
     show(0);
 });
 
-document.querySelector('.kt-letter')?.addEventListener('toggle', ({target}) => {
-    if (target.open) target.querySelector('p').scrollIntoView({
-        block:'start', behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
-    });
+document.querySelectorAll('.kt-letter').forEach(letter => {
+    const summary = letter.querySelector('summary');
+    const close = letter.querySelector('button');
+    const paper = letter.querySelector('.kt-paper');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+    let busy = false;
+    close.hidden = false;
+    async function toggle() {
+        if (busy) return;
+        busy = true;
+        const opening = !letter.open;
+        const ms = reduce.matches ? 0 : Number(letter.dataset.duration);
+        const animate = (node, frames, fraction) => {
+            const anim = node.animate(frames, {duration:ms*fraction,easing:'ease-in-out',fill:'both',
+                direction:opening ? 'normal' : 'reverse'});
+            return anim.finished.catch(() => {}).then(() => anim);
+        };
+        const extract = () => Promise.all([
+            animate(paper, [{transform:'translateY(-8%)'},{transform:'translateY(-48%)',offset:.68},
+                {transform:'translateY(-52%) scale(1.12)',opacity:0}], .46),
+            ...[...letter.querySelectorAll('.kt-fold,.kt-envelope-back,.kt-read')].map(el =>
+                animate(el, {opacity:[1,1,0],transform:['none','translateY(10%)']},.46))
+        ]);
+        const expand = height => Promise.all([
+            animate(letter, [{height:height+'px',opacity:0,transform:'scale(.8)',overflow:'hidden'},
+                {height:letter.offsetHeight+'px',opacity:1,transform:'none',overflow:'hidden'}],.54),
+            animate(letter.querySelector('p'),{opacity:[0,0,1]},.54)
+        ]);
+        const reset = animations => animations.forEach(a => a.cancel());
+        try {
+            if (!ms) letter.open = opening;
+            else if (opening) {
+                const height = letter.offsetHeight;
+                letter.dataset.closed = height;
+                reset(await extract());
+                letter.open = true;
+                reset(await expand(height));
+            } else {
+                reset(await expand(Number(letter.dataset.closed) || summary.offsetHeight));
+                letter.open = false;
+                reset(await extract());
+            }
+        } finally {
+            letter.open = opening;
+            busy = false;
+            summary.focus({preventScroll:true});
+            if (!opening && summary.getBoundingClientRect().bottom < 0) summary.scrollIntoView({block:'nearest'});
+        }
+    }
+    summary.addEventListener('click', e => {e.preventDefault(); toggle();});
+    close.addEventListener('click', toggle);
+    letter.addEventListener('keydown', e => {if (e.key === 'Escape' && letter.open) toggle();});
 });

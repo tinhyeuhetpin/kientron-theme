@@ -23,6 +23,9 @@ function kt26_controls() {
             'shadow'=>['Bóng','medium','Độ đậm của bóng.',['off'=>'Tắt','light'=>'Nhẹ','medium'=>'Vừa','strong'=>'Đậm']],
             'zoom'=>['Phóng to',105,'Áp dụng cho chế độ phóng.',100,120,'%'],
         ]],
+        'letter'=>['about','Chuyển động phong thư',[
+            'duration'=>['Thời lượng mở thư',820,'Đặt 0 để tắt chuyển động.',0,2000,'ms'],
+        ]],
     ];
 }
 
