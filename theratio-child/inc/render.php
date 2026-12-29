@@ -49,11 +49,9 @@ function kt26_projects($mode) {
         }
     } elseif ($mode === 'list') {
         $base = get_permalink(get_queried_object_id());
-        $terms = is_object_in_taxonomy('ot_portfolio','portfolio_cat')
-            ? get_terms(['taxonomy'=>'portfolio_cat']) : [];
-        if (is_wp_error($terms)) $terms = [];
+        $terms = kt26_project_filters($warnings);
         $cat = kt26_number('ktcat');
-        if (!in_array($cat, array_column($terms, 'term_id'), true)) $cat = 0;
+        if (!isset($terms[$cat])) $cat = 0;
         if ($cat) $args['tax_query'] = [['taxonomy'=>'portfolio_cat','terms'=>[$cat],'field'=>'term_id']];
         $args['posts_per_page'] = 9;
         $args['paged'] = max(1, kt26_number('ktpg'));
@@ -116,3 +114,42 @@ add_filter('acf/prepare_field/key=field_kt26_values',function ($field) {
     }
     return $field;
 });
+
+function kt26_project_filters(&$warnings) {
+    $warnings = $ordered = [];
+    if (!is_object_in_taxonomy('ot_portfolio','portfolio_cat')) {
+        $warnings[] = 'Thiếu portfolio_cat';
+        return [];
+    }
+    $terms = get_terms(['taxonomy'=>'portfolio_cat','hide_empty'=>false,'orderby'=>'term_id']);
+    if (is_wp_error($terms)) {
+        $warnings[] = $terms->get_error_message();
+        return [];
+    }
+    $by_id = array_column($terms,null,'term_id');
+    $selected = kt26_opt('project_filters');
+    if ($selected) {
+        foreach ($selected as $row) {
+            $id = (int)($row['kt26_filter_term'] ?? 0);
+            if (!$id || !isset($by_id[$id]) || isset($ordered[$id])) {
+                $warnings[] = 'Danh mục bị trùng hoặc không tồn tại #'.$id;
+                continue;
+            }
+            $ordered[$id] = $row['kt26_filter_label'] ?: $by_id[$id]->name;
+        }
+    } else {
+        foreach (['Nhà ở'=>['nha-o'],'Nội thất'=>['noi-that'],'Công trình dịch vụ'=>['cong-trinh-dich-vu','dich-vu'],
+            'Công trình cảnh quan'=>['cong-trinh-canh-quan','canh-quan']] as $label=>$slugs) {
+            $matches = array_filter($terms,function ($term) use ($slugs) {
+                return in_array($term->slug,$slugs,true) || in_array(sanitize_title($term->name),$slugs,true);
+            });
+            if (count($matches) !== 1) $warnings[] = 'Cần chọn danh mục cho '.$label;
+            else $ordered[reset($matches)->term_id] = $label;
+        }
+        // Preserve access to existing non-standard categories.
+        foreach ($terms as $term) {
+            if ($term->count && !isset($ordered[$term->term_id])) $ordered[$term->term_id] = $term->name;
+        }
+    }
+    return array_filter($ordered, function ($label) { return strtolower(trim($label)) !== 'all'; });
+}

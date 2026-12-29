@@ -1,7 +1,7 @@
 <?php defined('ABSPATH') || exit;
 if ($mode === 'list') : ?>
 <nav class="kt-filter" aria-label="Lọc dự án">
-<?php foreach ([0=>'Tất cả'] + wp_list_pluck($terms,'name','term_id') as $term => $name) : ?>
+<?php foreach ([0=>'Tất cả'] + $terms as $term => $name) : ?>
     <a href="<?php echo esc_url($term ? add_query_arg('ktcat',$term,$base) : $base); ?>" <?php if ($cat === $term) echo 'aria-current="page"'; ?>><?php echo esc_html($name); ?></a>
 <?php endforeach; ?>
 </nav>
@@ -10,7 +10,9 @@ if ($mode === 'list') : ?>
 <?php foreach ($query->posts as $item) : ?>
     <a href="<?php echo esc_url(get_permalink($item)); ?>">
         <?php if ($mode !== 'recent' && !post_password_required($item)) echo get_the_post_thumbnail($item,'large'); ?>
-        <span><?php echo esc_html(get_the_title($item)); ?></span>
+        <?php if ($mode === 'list') : ?>
+        <span><b><?php echo esc_html(get_the_title($item)); ?></b><em>Xem dự án →</em></span>
+        <?php else : ?><span><?php echo esc_html(get_the_title($item)); ?></span><?php endif; ?>
     </a>
 <?php endforeach; ?>
 </div>

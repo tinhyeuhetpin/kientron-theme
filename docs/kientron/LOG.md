@@ -119,3 +119,7 @@ Ngày giờ GMT+7 | mã việc | SHA gốc | thay đổi và lý do | tệp/ID �
 ## 2026-12-29 22:31 GMT+7 | KT08F | từ d3105d2
 
 - Header grid và details tìm kiếm trong studio, finder, search và routing. search_enabled/placeholder/live. WP_Query giới hạn post, page, portfolio và 3 khóa công khai theo ID. PHP -l và node --check đạt. Kiểm thử tích hợp tại KT08I. Hoàn tác theo KT08-UPGRADE.md hoặc revert KT08F.
+
+## 2026-12-29 22:32 GMT+7 | KT08G | từ 515f491
+
+- Bỏ sắp tên tự động. project_filters với filter_term và filter_label trong functions. render, status và grid giữ ID, URL, phân trang. CSS chỉ áp thanh CTA lên danh sách. PHP -l đạt. Kiểm thử tích hợp tại KT08I. Hoàn tác theo KT08-UPGRADE.md hoặc revert KT08G.

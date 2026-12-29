@@ -42,6 +42,13 @@ add_action('acf/init', function () {
         'post_type'=>['ot_portfolio'],'return_format'=>'id','max'=>3,
         'instructions'=>'Kéo để sắp thứ tự. Để trống để dùng tối đa ba dự án nổi bật có ảnh đại diện.'
     ]);
+    $fields[] = $make('project_filters','Bộ lọc dự án','repeater',[
+        'instructions'=>'Kéo hàng để sắp xếp. Để trống để nhận diện tự động. Tất cả luôn đứng đầu.',
+        'sub_fields'=>[
+            $make('filter_term','Danh mục','taxonomy',['taxonomy'=>'portfolio_cat','field_type'=>'select','return_format'=>'id','add_term'=>0,'required'=>1]),
+            $make('filter_label','Nhãn thay thế (tùy chọn)'),
+        ],
+    ]);
     $fields[] = $make('featured','Dự án nổi bật','relationship',['post_type'=>['ot_portfolio'],'return_format'=>'id','max'=>4]);
     $fields[] = $make('form','Form liên hệ (Contact Form 7)','post_object',['post_type'=>['wpcf7_contact_form'],'allow_null'=>1,'return_format'=>'id']);
     $groups = [
@@ -49,7 +56,7 @@ add_action('acf/init', function () {
         'home'=>['hero','hero_projects','intro','numbers','partners','steps'],
         'about'=>['story','letter_logo','letter_title','letter_brand','history','principles','values','values_brand','values_heading','values_note'],
         'services'=>['services_list','prices'],
-        'projects'=>['featured'],
+        'projects'=>['featured','project_filters'],
         'contact'=>['pitch','form','address','phone','email'],
         'shared'=>['logo','drawing','tagline','facebook','instagram','zalo','tiktok'],
     ];

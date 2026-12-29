@@ -29,6 +29,8 @@ function kt26_status() {
     echo '<p>Trang chủ thực tế #'.(int)get_option('page_on_front').' · Trang bài viết #'.(int)get_option('page_for_posts').' · '.esc_html(get_option('show_on_front')).'</p>';
     echo '<button type="button" class="button" id="kt26-verify" data-url="'.esc_url(home_url('/')).'">Kiểm tra HTML khách</button> <span id="kt26-result" role="status"></span>';
     if (kt26_ready()) {
+        kt26_project_filters($warnings);
+        foreach ($warnings as $warning) echo '<p>'.esc_html($warning).' · Kiến Tròn Studio → Dự án</p>';
         $slides = kt26_slides($issues);
         echo '<h2>Dự án đầu trang · '.count($slides).'/3</h2>';
         foreach ($issues as $issue) echo '<p>'.esc_html($issue).'</p>';
