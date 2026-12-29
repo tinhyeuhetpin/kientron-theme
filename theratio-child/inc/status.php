@@ -28,6 +28,12 @@ function kt26_status() {
     wp_enqueue_script('kt26-status',get_stylesheet_directory_uri().'/status.js',[],'1.2.0',true);
     echo '<p>Trang chủ thực tế #'.(int)get_option('page_on_front').' · Trang bài viết #'.(int)get_option('page_for_posts').' · '.esc_html(get_option('show_on_front')).'</p>';
     echo '<button type="button" class="button" id="kt26-verify" data-url="'.esc_url(home_url('/')).'">Kiểm tra HTML khách</button> <span id="kt26-result" role="status"></span>';
+    if (kt26_ready()) {
+        $slides = kt26_slides($issues);
+        echo '<h2>Dự án đầu trang · '.count($slides).'/3</h2>';
+        foreach ($issues as $issue) echo '<p>'.esc_html($issue).'</p>';
+        if (count($slides)<3) echo '<p>Chưa đủ ba dự án hợp lệ. Kiểm tra Trang chủ → Dự án đầu trang hoặc Dự án → Dự án nổi bật.</p>';
+    }
     $map = kt26_mapping();
     $checks = [
         'ACF Pro' => kt26_ready(),

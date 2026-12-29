@@ -3,7 +3,7 @@
     <?php kt26_social(true); ?>
     <div><h1>Kiến Tròn</h1><p><?php echo nl2br(esc_html(kt26_opt('intro'))); ?></p>
     <?php if (!empty($links['projects'])) : ?><a class="kt-cta" href="<?php echo esc_url($links['projects']); ?>">Xem dự án</a><?php endif; ?></div>
-    <?php kt26_picture(kt26_opt('hero') ?: get_post_thumbnail_id($id),'full'); ?>
+    <?php require __DIR__.'/slider.php'; ?>
 </div>
 <?php
 kt26_cards('numbers','Những con số nổi bật');

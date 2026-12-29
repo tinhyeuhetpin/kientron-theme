@@ -28,11 +28,15 @@ add_action('acf/init', function () {
         ]]);
     }
     $fields[] = $make('partners','Logo đối tác','gallery',['return_format'=>'id']);
+    $fields[] = $make('hero_projects','Dự án đầu trang','relationship',[
+        'post_type'=>['ot_portfolio'],'return_format'=>'id','max'=>3,
+        'instructions'=>'Kéo để sắp thứ tự. Để trống để dùng tối đa ba dự án nổi bật có ảnh đại diện.'
+    ]);
     $fields[] = $make('featured','Dự án nổi bật','relationship',['post_type'=>['ot_portfolio'],'return_format'=>'id','max'=>4]);
     $fields[] = $make('form','Form liên hệ (Contact Form 7)','post_object',['post_type'=>['wpcf7_contact_form'],'allow_null'=>1,'return_format'=>'id']);
     $groups = [
         'mapping'=>array_merge(array_keys(kt26_pages()),['single']),
-        'home'=>['hero','intro','numbers','partners','steps'],
+        'home'=>['hero','hero_projects','intro','numbers','partners','steps'],
         'about'=>['story','history','principles','values'],
         'services'=>['services_list','prices'],
         'projects'=>['featured'],

@@ -75,3 +75,7 @@ Ngày giờ GMT+7 | mã việc | SHA gốc | thay đổi và lý do | tệp/ID �
 - Đối chiếu GitHub từ f3595fd đến fd84934d43ae7886a7aa853f99a2c6cc95cc7347 (7 commit KT06) với bốn ảnh khách. Không chạy lại QA của KT06.
 - [Ghi chú thay đổi](KT07-NOTES.md) gồm slider 3 dự án, ảnh và chuyển động dịch vụ, phong bì và 4 nhãn giá trị. [Prompt Codex](KT07-CODEX.md) quy định nâng cấp, kiểm thử và bàn giao.
 - Cần kiểm chứng nguồn ảnh gốc và lựa chọn 3 dự án. Lưu ý hash ZIP cố định và cách bỏ qua trường cũ. Chưa sửa PHP/CSS/JS, chưa phát hành 1.3.0. Tiếp theo KT07A. Hoàn tác tài liệu bằng revert commit này.
+
+## 2026-12-29 21:25 GMT+7 | KT07A | từ 7d4aa71
+
+- Thêm Relationship trong Trang chủ, tự vào snapshot theo nhóm. Kiểm tra ID, ảnh và permalink, thêm điều khiển, vuốt và giảm chuyển động. PHP -l và node --check đạt. Kiểm tra Chrome trên ZIP ở KT07E. Hoàn tác bằng revert KT07A.

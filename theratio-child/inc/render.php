@@ -67,3 +67,29 @@ function kt26_number($key) {
     $raw = $_GET[$key] ?? '';
     return is_string($raw) && preg_match('/^[0-9]{1,10}$/D', $raw) ? (int) $raw : 0;
 }
+
+// Read raw IDs so unpublished or deleted selections remain diagnosable.
+function kt26_slides(&$issues) {
+    $issues = $slides = $seen = [];
+    $ids = get_field('kt26_hero_projects','option',false) ?: get_field('kt26_featured','option',false);
+    foreach ((array)$ids as $raw) {
+        if (!$raw) continue;
+        $id = absint($raw);
+        $post = $id ? get_post($id) : null;
+        if (!$post || $post->post_type !== 'ot_portfolio' || !post_type_exists('ot_portfolio')) $error = 'Không tìm thấy công trình';
+        elseif (isset($seen[$id])) $error = 'Trùng dự án';
+        elseif ($post->post_status !== 'publish') $error = 'Chưa xuất bản';
+        elseif ($post->post_password !== '') $error = 'Có mật khẩu';
+        elseif (!($url = esc_url_raw(get_permalink($id),['http','https']))) $error = 'Thiếu liên kết';
+        elseif (!($image = get_post_thumbnail_id($id)) || !wp_attachment_is_image($image) || !wp_get_attachment_image_src($image,'full')) $error = 'Thiếu ảnh đại diện';
+        else {
+            $title = get_the_title($id) ?: 'Dự án #'.$id;
+            $slides[] = compact('id','url','image','title');
+            $seen[$id] = true;
+            if (count($slides) === 3) break;
+            continue;
+        }
+        $issues[] = '#'.$id.' '.($post->post_title ?? '').' — '.$error;
+    }
+    return $slides;
+}
