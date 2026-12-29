@@ -40,7 +40,7 @@ body.kt26{--ink:#151515;--pad:clamp(24px,5vw,106px);margin:0;background:white;co
 .kt26 .kt-cards article img{width:100%;aspect-ratio:1.84;margin-bottom:1em}
 .kt26 #kt-main>.kt-services_list{padding-inline:2.5vw}
 body.kt26 .kt-services_list .kt-lift{height:100%;background:#f6f6f6;padding:4% 4% 12%}
-body.kt26 .kt-services_list p{padding-inline:10%;color:#575757}
+body.kt26 .kt-services_list p{padding-inline:12%;color:#575757;text-wrap:balance}
 .kt26 .kt-label{padding-top:2.5em;margin:0}
 .kt26 #kt-main>.kt-label+section{padding-top:1em}
 .kt26 #kt-main>.kt-numbers,.kt26 .kt-principles,.kt26 .kt-prices,.kt26 .kt-inquiry{background:linear-gradient(110deg,#141414fc,#181818db),var(--plan,none) center/cover;color:white}
@@ -186,11 +186,13 @@ body.kt26 .kt-services_list article:hover .kt-lift{box-shadow:0 12px 24px #24160
 }
 
 .kt26 .kt-principles [open] summary small{display:none}
+body.kt26 .kt-story{background:white}
 body.kt26 .kt-letter{width:min(100%,560px)}
 body.kt26 .kt-letter summary{text-align:center;font-size:.9rem;font-weight:600}
 body.kt26 .kt-envelope{display:block;position:relative;width:min(100%,360px);margin:0 auto 36px;filter:drop-shadow(0 18px 14px #31231447);--grain:repeating-linear-gradient(135deg,#58422703 0 1px,transparent 1px 3px)}
 body.kt26 .kt-paper{display:block;width:90%;margin:auto;padding:9% 3% 13%;text-transform:uppercase;background:var(--grain),#f4efe6;border-radius:4px;line-height:1.23}
-body.kt26 .kt-paper img{width:1.9em;height:1.9em;object-fit:contain;filter:brightness(.24);margin:0 auto 1.1em}
+body.kt26 .kt-paper img{width:2.5em;height:2.5em;object-fit:contain;filter:grayscale(1);margin:0 auto .55em}
+body.kt26 .kt-invert img{filter:grayscale(1) invert(1);mix-blend-mode:multiply;opacity:.8}
 body.kt26 .kt-paper small{color:#bc4920;font-size:.65em;margin-bottom:.7em}
 body.kt26 .kt-fold{display:block;padding-bottom:37%;background:#ded5c8}
 body.kt26 .kt-fold:before,body.kt26 .kt-fold:after{content:"";position:absolute;inset:auto 0 0;height:0;padding-bottom:68%;background:var(--grain),linear-gradient(90deg,#e1d8cc,#d9d0c2);clip-path:polygon(0 0,43% 46%,57% 46%,100% 0,100% 100%,0 100%)}
@@ -201,14 +203,15 @@ body.kt26 .kt-letter[open] .kt-envelope{margin-bottom:1em;filter:none}
 body.kt26 .kt-letter[open] .kt-paper{padding:0;background:none}
 body.kt26 .kt-letter p{margin:1.5em auto 0;scroll-margin-top:4rem}
 
-body.kt26 .kt-values{display:grid;grid-template-columns:30% 1fr;align-items:center;gap:7vw;overflow:hidden}
+body.kt26 .kt-values{background:#ffffff65;display:grid;grid-template-columns:30% 1fr;align-items:center;gap:7vw;overflow:hidden}
 body.kt26 .kt-values small{display:block;text-transform:uppercase;font-weight:700;font-size:.8em;color:#ca470d;letter-spacing:.17em}
 body.kt26 .kt-orbit{position:relative;width:22vw;aspect-ratio:1;margin:auto;padding:2vw;border-radius:50%;background:#151515;color:white;display:grid;place-content:center;text-align:center;font-size:1.05vw;box-shadow:0 1.5vw 2vw #221a1344}
 body.kt26 .kt-orbit:before,body.kt26 .kt-orbit:after{content:"";position:absolute;inset:-6%;border:1px solid #d8d1c6;border-radius:50%;outline:1px solid #c8bfb2;outline-offset:1.6vw}
 body.kt26 .kt-orbit:after{inset:-26%;border-color:#222 transparent #aaa;outline:0;transform:rotate(-38deg)}
 body.kt26 .kt-orbit small{color:#ef6029}
 body.kt26 .kt-orbit small:before{content:"";position:absolute;right:-13%;top:0;width:1.35vw;height:1.35vw;background:currentColor;border-radius:50%;box-shadow:0 7vw 0 .4vw #e6e0d8,-21vw 21vw 0 -.3vw #151515}
-body.kt26 .kt-orbit h2{text-transform:none;font-size:2.6em;line-height:1.07;font-weight:700;max-width:5em;margin:.38em auto}
+body.kt26 .kt-orbit h2{text-transform:none;font-size:2.6em;line-height:1.07;font-weight:700;max-width:4em;margin:.38em auto}
+body.kt26 .kt-orbit span:before{content:"";position:absolute;left:35%;top:-8%;width:.8em;height:.8em;background:#151515;transform:rotate(35deg)}
 body.kt26 .kt-orbit span{color:#ccc4ba;max-width:14em}
 body.kt26 .kt-values .kt-cards{display:grid;grid-template-columns:1fr;gap:2vw;position:relative;text-align:left;counter-reset:value}
 body.kt26 .kt-values .kt-cards:before{content:"";position:absolute;right:calc(100% - 10.6vw);top:-78%;height:240%;width:100vw;border:2px solid #dad3c8;border-radius:50%;pointer-events:none;clip-path:inset(0 0 0 65%)}

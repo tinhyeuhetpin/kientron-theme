@@ -11,7 +11,7 @@ if (!$slides) {
     <a href="<?php echo esc_url($slide['url']); ?>" <?php if ($index) echo 'inert aria-hidden="true"'; ?>>
         <?php echo wp_get_attachment_image($slide['image'],'full',false,[
             'alt'=>$slide['title'],'loading'=>'eager','fetchpriority'=>$index ? 'low' : 'high',
-            'sizes'=>'(max-width:760px) 100vw, (max-width:1050px) 52vw, 63vw','draggable'=>'false'
+            'sizes'=>'(max-width:760px) 100vw, (max-width:1000px) 52vw, 63vw','draggable'=>'false'
         ]); ?>
     </a>
     <?php endforeach; ?>

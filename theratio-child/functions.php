@@ -18,6 +18,7 @@ add_action('acf/init', function () {
     foreach (['logo'=>'Logo','hero'=>'Ảnh trang chủ','story'=>'Ảnh câu chuyện','drawing'=>'Nền bản vẽ'] as $key=>$label) {
         $fields[] = $make($key,$label,'image',['return_format'=>'id']);
     }
+    $fields[] = $make('letter_logo','Logo đen trên thư (để trống dùng logo đầu trang đảo màu)','image',['return_format'=>'id']);
     $fields[] = $make('letter_title','Tiêu đề thư','textarea',['rows'=>2]);
     $fields[] = $make('letter_brand','Tên trên thư');
     foreach (['intro'=>'Lời mở đầu','history'=>'Câu chuyện','pitch'=>'Lời mời liên hệ','address'=>'Địa chỉ','phone'=>'Điện thoại','email'=>'Email','facebook'=>'Facebook URL','instagram'=>'Instagram URL','tiktok'=>'TikTok URL','zalo'=>'Zalo URL','tagline'=>'Khẩu hiệu'] as $key=>$label) {
@@ -43,7 +44,7 @@ add_action('acf/init', function () {
     $groups = [
         'mapping'=>array_merge(array_keys(kt26_pages()),['single']),
         'home'=>['hero','hero_projects','intro','numbers','partners','steps'],
-        'about'=>['story','letter_title','letter_brand','history','principles','values','values_brand','values_heading','values_note'],
+        'about'=>['story','letter_logo','letter_title','letter_brand','history','principles','values','values_brand','values_heading','values_note'],
         'services'=>['services_list','prices'],
         'projects'=>['featured'],
         'contact'=>['pitch','form','address','phone','email'],

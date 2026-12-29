@@ -91,3 +91,7 @@ Ngày giờ GMT+7 | mã việc | SHA gốc | thay đổi và lý do | tệp/ID �
 ## 2026-12-29 21:28 GMT+7 | KT07D | từ 790314e
 
 - Thêm nhãn theo hàng ACF và nội dung vòng tròn, ánh xạ dữ liệu cũ khi hiển thị và khi sửa, ưu tiên icon khách. Bố cục dọc dưới 1001px. PHP -l đạt sau sửa cú pháp nhánh icon. Đã tạo ứng viên 1.3.0 qua git archive. Kiểm tra hiển thị ở E. Hoàn tác revert KT07D.
+
+## 2026-12-29 21:35 GMT+7 | KT07E | từ 0ad4f0d
+
+- Sửa logo, ngắt dòng vòng tròn và sizes sau xem ảnh. git archive, PHP -l, node --check, WP Admin N và U cài ZIP cuối khớp 24/24 tệp mỗi site. Chrome 48 ảnh trước, 96 sau, 96 lượt hover và 24 lượt chọn ảnh qua 8 chiều rộng đạt. Kiểm tra ACF, URL, form chặn mail, ZIP cũ/mới, nonce, rollback. Đọc lại ba ZIP trong dist, SHA-256 và giới hạn ở KT07-TEST-REPORT.md. Hoàn tác theo KT07-UPGRADE.md. Chờ duyệt staging, chưa merge main hoặc triển khai production.

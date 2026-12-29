@@ -5,7 +5,8 @@
 <details class="kt-letter">
     <summary>
         <span class="kt-envelope">
-            <span class="kt-paper"><?php kt26_picture($logo,'thumbnail'); ?>
+            <?php $stamp = kt26_opt('letter_logo'); ?>
+            <span class="kt-paper<?php if (!$stamp) echo ' kt-invert'; ?>"><?php kt26_picture($stamp ?: $logo,'thumbnail'); ?>
                 <small><?php echo esc_html(kt26_opt('letter_brand') ?: 'Kiến Tròn'); ?></small>
                 <?php echo nl2br(esc_html(kt26_opt('letter_title') ?: "Bình yên trong những\nđiều bình thường")); ?>
             </span>

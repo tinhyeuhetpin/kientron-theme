@@ -25,7 +25,7 @@ add_action('admin_notices', function () {
 function kt26_status() {
     if (!current_user_can('manage_options')) return;
     echo '<div class="wrap"><h1>Kiểm tra Kiến Tròn</h1>';
-    wp_enqueue_script('kt26-status',get_stylesheet_directory_uri().'/status.js',[],'1.2.0',true);
+    wp_enqueue_script('kt26-status',get_stylesheet_directory_uri().'/status.js',[],'1.3.0',true);
     echo '<p>Trang chủ thực tế #'.(int)get_option('page_on_front').' · Trang bài viết #'.(int)get_option('page_for_posts').' · '.esc_html(get_option('show_on_front')).'</p>';
     echo '<button type="button" class="button" id="kt26-verify" data-url="'.esc_url(home_url('/')).'">Kiểm tra HTML khách</button> <span id="kt26-result" role="status"></span>';
     if (kt26_ready()) {
