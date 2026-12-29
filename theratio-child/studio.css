@@ -78,13 +78,6 @@ body.kt26 .kt-services_list p{padding-inline:10%;color:#575757}
 .kt26 .kt-story img{width:65%;filter:grayscale(1)}
 .kt26 summary{cursor:pointer;list-style:none}
 .kt26 summary::-webkit-details-marker{display:none}
-.kt26 .kt-letter{width:min(100%,560px);background:#f3efe6;color:#281f17;box-shadow:0 16px 28px #251d1529}
-.kt26 .kt-letter summary{text-align:center;text-transform:uppercase;padding:15% 12% 6%;font-weight:600;background:linear-gradient(37deg,#e5ded2 39%,transparent 39.2%),linear-gradient(-37deg,#ded6c9 39%,transparent 39.2%)}
-.kt26 .kt-letter small{font-size:.7em;color:#833810}
-.kt26 .kt-letter summary small:last-child{margin-top:24%}
-.kt26 .kt-letter[open] summary{padding:1.2em;background:none}
-.kt26 .kt-letter[open] summary small:last-child,.kt26 .kt-principles [open] summary small{display:none}
-.kt26 .kt-letter p{padding:0 8% 5%}
 .kt26 .kt-principles details{background:#222}
 .kt26 .kt-principles summary{position:relative;isolation:isolate;text-transform:uppercase;padding:12em 1em 1em}
 .kt26 .kt-principles img{position:absolute;inset:0;width:100%;height:100%;z-index:-1;filter:grayscale(1) brightness(.53)}
@@ -199,3 +192,19 @@ body.kt26 :is(.kt-services_list,.kt-values) article:hover .kt-lift{transform:tra
 body.kt26 .kt-services_list article:hover .kt-lift{box-shadow:0 12px 24px #24160a1a}
 @keyframes kt26-bounce{from{transform:none}60%{transform:translateY(-9px)}82%{transform:translateY(-6px)}to{transform:translateY(-7px)}}
 }
+
+.kt26 .kt-principles [open] summary small{display:none}
+body.kt26 .kt-letter{width:min(100%,560px)}
+body.kt26 .kt-letter summary{text-align:center;font-size:.9rem;font-weight:600}
+body.kt26 .kt-envelope{display:block;position:relative;width:min(100%,360px);margin:0 auto 36px;filter:drop-shadow(0 18px 14px #31231447);--grain:repeating-linear-gradient(135deg,#58422703 0 1px,transparent 1px 3px)}
+body.kt26 .kt-paper{display:block;width:90%;margin:auto;padding:9% 3% 13%;text-transform:uppercase;background:var(--grain),#f4efe6;border-radius:4px;line-height:1.23}
+body.kt26 .kt-paper img{width:1.9em;height:1.9em;object-fit:contain;filter:brightness(.24);margin:0 auto 1.1em}
+body.kt26 .kt-paper small{color:#bc4920;font-size:.65em;margin-bottom:.7em}
+body.kt26 .kt-fold{display:block;padding-bottom:37%;background:#ded5c8}
+body.kt26 .kt-fold:before,body.kt26 .kt-fold:after{content:"";position:absolute;inset:auto 0 0;height:0;padding-bottom:68%;background:var(--grain),linear-gradient(90deg,#e1d8cc,#d9d0c2);clip-path:polygon(0 0,43% 46%,57% 46%,100% 0,100% 100%,0 100%)}
+body.kt26 .kt-fold:after{padding-bottom:37%;clip-path:polygon(30% 0,70% 0,100% 100%,0 100%);background:var(--grain),#e8e0d4}
+body.kt26 .kt-letter:not([open]) .kt-close,body.kt26 .kt-letter[open] :is(.kt-fold,.kt-read){display:none}
+body.kt26 .kt-letter[open]{background:#f4efe6;padding:1.5rem;box-shadow:0 12px 34px #35241c21}
+body.kt26 .kt-letter[open] .kt-envelope{margin-bottom:1em;filter:none}
+body.kt26 .kt-letter[open] .kt-paper{padding:0;background:none}
+body.kt26 .kt-letter p{margin:1.5em auto 0;scroll-margin-top:4rem}

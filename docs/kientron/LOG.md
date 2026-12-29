@@ -83,3 +83,7 @@ Ngày giờ GMT+7 | mã việc | SHA gốc | thay đổi và lý do | tệp/ID �
 ## 2026-12-29 21:27 GMT+7 | KT07B | từ 0d413a7
 
 - Canva và tài nguyên cũ không có bốn tệp riêng. kt07-package.php tách PNG 434×236 từ ảnh 2 tại x 20,539,1059,1578 y 20. Gói riêng SHA256 ba95a217b71b9a0239bd938ea139c42038faf3f9e1b661775543bf056ee8ffce. Kiểm tra phiên bản và kích thước, xem trước theo tên duy nhất, chỉ ghi subfield đã chọn. CSS nảy nhẹ. PHP -l và node --check đạt. Chrome chụp 48 ảnh trước nâng cấp. Thử nhập ở E. Hoàn tác từ bản lưu trước cập nhật và revert KT07B.
+
+## 2026-12-29 21:27 GMT+7 | KT07C | từ c5cdeb7
+
+- HTML details, nếp gấp CSS, tiêu đề và tên trên thư trong ACF, logo và history cũ. PHP -l và node --check đạt. Đợi đối chiếu ảnh, bàn phím và zoom trên ZIP tại E. Hoàn tác revert KT07C.

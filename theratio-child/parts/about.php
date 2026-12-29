@@ -3,7 +3,16 @@
 <h1>Câu chuyện của Kiến Tròn</h1>
 <div><?php kt26_picture(kt26_opt('story') ?: $logo); ?>
 <details class="kt-letter">
-    <summary><small>Kiến Tròn</small>Bình yên trong những điều bình thường<small>Đọc thư</small></summary>
+    <summary>
+        <span class="kt-envelope">
+            <span class="kt-paper"><?php kt26_picture($logo,'thumbnail'); ?>
+                <small><?php echo esc_html(kt26_opt('letter_brand') ?: 'Kiến Tròn'); ?></small>
+                <?php echo nl2br(esc_html(kt26_opt('letter_title') ?: "Bình yên trong những\nđiều bình thường")); ?>
+            </span>
+            <span class="kt-fold"></span>
+        </span>
+        <span class="kt-read">Đọc thư</span><span class="kt-close">Đóng thư</span>
+    </summary>
     <p><?php echo nl2br(esc_html(kt26_opt('history') ?: 'Câu chuyện đang được cập nhật.')); ?></p>
 </details></div></section>
 <?php

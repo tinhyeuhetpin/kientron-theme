@@ -89,3 +89,9 @@ document.querySelectorAll('.kt-slider').forEach(root => {
     }, true);
     show(0);
 });
+
+document.querySelector('.kt-letter')?.addEventListener('toggle', ({target}) => {
+    if (target.open) target.querySelector('p').scrollIntoView({
+        block:'start', behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+    });
+});
