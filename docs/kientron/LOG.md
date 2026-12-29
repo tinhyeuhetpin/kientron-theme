@@ -68,3 +68,10 @@ Ngày giờ GMT+7 | mã việc | SHA gốc | thay đổi và lý do | tệp/ID �
 
 - Đã kiểm tra đọc lại cả ba ZIP. dist/theratio-child-1.2.0.zip (22 tệp, SHA256 66D83D8A2E74A157626E77E036661A5BA71F4250682F4C96BEF3EC0FAB011ACF), kientron-demo-import-1.2.0.zip (9 tệp, SHA256 7F292588197FCB7CEE830A27335C976CD5CD4DF6E3C4698057C5FC2B3B791C49), KT06-QA.zip (198 tệp, SHA256 A33CFB823450FE92D8F7CAB56A7D9A237F8E778C9360E0CB160E550653C497E6). Kèm KT06-INSTALLATION-GUIDE.md và KT06-CHANGELOG.md. Lưu riêng ở dist để tránh đưa dữ liệu khách lên Git.
 - Giữ bộ KT04/05. Dừng các máy chủ cục bộ sau thử. Hoàn tác theo KT06-INSTALL.md. Chờ duyệt và staging, không merge hoặc deploy.
+
+
+## 29/12/2026 GMT+7 · KT07 · Tiếp nhận yêu cầu, chưa triển khai theme
+
+- Đối chiếu GitHub từ f3595fd đến fd84934d43ae7886a7aa853f99a2c6cc95cc7347 (7 commit KT06) với bốn ảnh khách. Không chạy lại QA của KT06.
+- [Ghi chú thay đổi](KT07-NOTES.md) gồm slider 3 dự án, ảnh và chuyển động dịch vụ, phong bì và 4 nhãn giá trị. [Prompt Codex](KT07-CODEX.md) quy định nâng cấp, kiểm thử và bàn giao.
+- Cần kiểm chứng nguồn ảnh gốc và lựa chọn 3 dự án. Lưu ý hash ZIP cố định và cách bỏ qua trường cũ. Chưa sửa PHP/CSS/JS, chưa phát hành 1.3.0. Tiếp theo KT07A. Hoàn tác tài liệu bằng revert commit này.
