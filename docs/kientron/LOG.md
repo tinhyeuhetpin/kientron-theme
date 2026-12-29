@@ -131,3 +131,23 @@ Ngày giờ GMT+7 | mã việc | SHA gốc | thay đổi và lý do | tệp/ID �
 ## 2026-12-29 22:43 GMT+7 | KT08I | từ b33906c
 
 - Sửa chữ ngược WebKit trong about.css, giữ giấy qua hai pha trong about.js, cập nhật home.js, render, search và style.css. Không thêm field. Cài ZIP cuối qua WP Admin khớp 33/33 tệp trên mỗi site. PHP -l 22 tệp, node --check 5 JS, 108 ảnh, Chrome, Edge, Firefox và WebKit đạt. Xem KT08-TEST-REPORT.md cho thử nghiệm và giới hạn. Chưa có Safari thật, staging và production. Hoàn tác theo KT08-UPGRADE.md.
+
+### Đối chiếu KT08A–I · 29/12/2026 GMT+7
+
+| ID | SHA kết quả | Đối chiếu thực tế |
+|---|---|---|
+| A | 22ae4b5 | Năm hiệu ứng và timer 2 giây, xem slider.mp4 |
+| B | 7808350 | Hai trang, độ nâng 12 px, tắt và phóng ảnh |
+| C | 8c79692 | Chuỗi giấy mở và đóng, tinh chỉnh tại I |
+| D | 58ca0f2 | Kiểm tra nội dung dài, sửa WebKit tại I |
+| E | d3105d2 | Góc chấm thay đổi, tâm đứng yên |
+| F | 515f491 | Menu căn giữa, kiểm tra gợi ý, quyền công khai và trang 2 |
+| G | 2465f2e | Đảo bộ lọc rồi phục hồi, giữ ktcat và URL |
+| H | b33906c | Gói demo mới và hai phiên bản cũ, 37/37 trường cũ khớp |
+| I | 314473e | Báo cáo KT08-TEST-REPORT.md và kiểm thử ZIP cuối |
+
+Các tệp, trường, lệnh và phạm vi thử theo từng mục trên và KT08-TEST-REPORT.md. SHA của mốc bàn giao J tra bằng git log -1 --grep=KT08J. Không có thay đổi mã theme sau KT08I.
+
+## 2026-12-29 22:44 GMT+7 | KT08J | từ 314473e
+
+- Bàn giao dist, đọc lại ba ZIP qua ZipFile, Get-FileHash SHA256 trong báo cáo và KT08-SHA256.txt. LOG và KT08-TEST-REPORT cập nhật. Không thêm field hay đổi theme, đã tắt các máy chủ thử. Hoàn tác gói theo KT08-UPGRADE.md. Chờ duyệt staging và xác minh thiết bị thực.

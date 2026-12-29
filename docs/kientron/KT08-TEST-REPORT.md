@@ -46,3 +46,13 @@ Không thêm thư viện chuyển động. Tách home và about thành CSS/JS ri
 - Video interactions.mp4 ghi Chrome trên ZIP cuối. slider.mp4 ghi năm hiệu ứng trên cùng mã home.js trước lần chỉnh cuối chỉ liên quan about.js và about.css. Ảnh X/Y là hai ma trận khách. Ảnh slide-1 đến slide-3 dùng dữ liệu Y. Script kt08-matrix.cjs nhận X hoặc Y, kt08-qa.cjs nhận chrome, msedge, firefox hoặc webkit. Dùng Playwright Core, cài trình duyệt và FFmpeg của Playwright để ghi hình. Các script đòi đúng dữ liệu thử và cổng trên, không chạy vào website thật.
 - Khác video tham chiếu ở font hệ thống, ảnh dự án của dữ liệu thử, thời điểm giấy thu về và tốc độ quỹ đạo ước lượng. Lá thư dùng chiều rộng cột hiện có, tăng chiều dài trang để đọc hết thay vì khung cuộn. Chuyển động không sao chép video vào website.
 - Chưa thử Safari/iOS thật, thiết bị vật lý, SMTP thật, plugin cache, rewrite production, dữ liệu Elementor khách, xung đột plugin trên staging hoặc nghiệm thu chính thức.
+
+## SHA-256 · dist
+
+| Gói | SHA-256 |
+|---|---|
+| theratio-child-1.4.0.zip | C72B04E9ECE9892AF1374DED94570182D3F54699382C375173CFBF4EC3FB303F |
+| kientron-demo-import-1.4.0.zip | 1FF2D7DF56A96CCEC7E4236AD9C8C80DE9C7B3C9CC0E52F532D5DDD84705429F |
+| KT08-QA.zip | 156FD305E08B832A48E109D9FB73B8702418C8A568D7A292B91FCC15D09F3503 |
+
+KT08-QA.zip chứa 185 mục. U chứa ảnh từng slide trên Y. final-modes chứa ảnh năm hiệu ứng. Thư mục chrome và các trình duyệt còn lại chứa bằng chứng tương tác. Các video tham chiếu không có trong theme hoặc Git.
