@@ -1,5 +1,9 @@
 <?php defined('ABSPATH') || exit; ?>
-<section class="kt-<?php echo esc_attr($key); ?>">
+<section class="kt-<?php echo esc_attr($key); ?>" <?php if ($key === 'services_list') :
+    $cfg = kt26_config('service');
+    $alpha = ['off'=>0,'light'=>.09,'medium'=>.16,'strong'=>.25][$cfg['shadow']];
+    printf('data-motion="%s" style="--up:-%dpx;--time:%dms;--scale:%s;--shade:%s"',esc_attr($cfg['effect']),$cfg['lift'],$cfg['duration'],$cfg['zoom']/100,$alpha);
+endif; ?>>
     <?php if ($caption) echo '<small>'.esc_html($caption).'</small>'; ?>
     <?php if ($key === 'values') : ?>
     <div class="kt-orbit">
@@ -31,7 +35,7 @@
             <div><small><?php echo esc_html($label); ?></small><h3><?php echo $title; ?></h3><p><?php echo $body; ?></p></div>
         </div></article>
         <?php elseif ($key === 'services_list') : ?>
-        <article><div class="kt-lift"><?php kt26_picture($image); ?>
+        <article><div class="kt-lift"><?php if ($image) : ?><div class="kt-crop"><?php kt26_picture($image); ?></div><?php endif; ?>
             <h3><?php echo $title; ?></h3><p><?php echo $body; ?></p>
         </div></article>
         <?php else : ?>

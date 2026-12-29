@@ -99,3 +99,7 @@ Ngày giờ GMT+7 | mã việc | SHA gốc | thay đổi và lý do | tệp/ID �
 ## 2026-12-29 22:29 GMT+7 | KT08A | từ d68b938
 
 - Thay timer cố định bằng schema inc/settings.php có 8 trường slider, đăng ký functions và snapshot status. parts/slider.php truyền JSON cho studio.js và CSS. PHP lint và node --check đạt. Kiểm thử tích hợp tại KT08I. Hoàn tác theo KT08-UPGRADE.md hoặc revert KT08A.
+
+## 2026-12-29 22:29 GMT+7 | KT08B | từ 22ae4b5
+
+- Thay nảy cố định bằng service effect, lift, duration, shadow, zoom. CSS và cards.php giữ vùng hover cố định, không thay ảnh. PHP -l đạt. Kiểm thử tích hợp tại KT08I. Hoàn tác theo KT08-UPGRADE.md hoặc revert KT08B.

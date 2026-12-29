@@ -15,6 +15,14 @@ function kt26_controls() {
             'indicators'=>['Vạch chọn ảnh',true,'Tắt để thay bằng hai nút trước và sau.'],
             'swipe'=>['Vuốt chuyển ảnh',true,'Cho phép vuốt ngang trên màn hình cảm ứng.'],
         ]],
+        'service'=>['services','Hiệu ứng hiển thị',[
+            'effect'=>['Hiệu ứng','lift-shadow','Dùng chung trên Trang chủ và Dịch vụ.',
+                ['none'=>'Tắt','lift-shadow'=>'Nâng và tạo bóng','bounce'=>'Nảy','zoom'=>'Phóng thẻ','image-zoom'=>'Phóng ảnh','lift-zoom'=>'Nâng và phóng']],
+            'lift'=>['Độ nâng',12,'Khoảng cách thẻ đi lên.',2,30,'px'],
+            'duration'=>['Thời lượng',350,'Thời gian vào hoặc rời.',150,1000,'ms'],
+            'shadow'=>['Bóng','medium','Độ đậm của bóng.',['off'=>'Tắt','light'=>'Nhẹ','medium'=>'Vừa','strong'=>'Đậm']],
+            'zoom'=>['Phóng to',105,'Áp dụng cho chế độ phóng.',100,120,'%'],
+        ]],
     ];
 }
 
