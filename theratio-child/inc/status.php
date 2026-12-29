@@ -65,7 +65,7 @@ function kt26_status() {
 function kt26_option_fields() {
     $fields = [];
     if (kt26_ready()) {
-        foreach (array_merge(['mapping','shared'],array_keys(kt26_pages())) as $section) {
+        foreach (array_merge(['mapping','shared'],array_keys(kt26_pages()),array_keys(kt26_controls())) as $section) {
             $fields = array_merge($fields,acf_get_fields('group_kt26_'.$section) ?: []);
         }
     }

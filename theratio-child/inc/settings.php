@@ -1,0 +1,57 @@
+<?php
+defined('ABSPATH') || exit;
+
+// One schema for ACF, runtime bounds and snapshots.
+function kt26_controls() {
+    return [
+        'slider'=>['home','Cấu hình Slider',[
+            'autoplay'=>['Tự động phát',true,'Tự chuyển ảnh khi mở trang.'],
+            'interval'=>['Khoảng chuyển',5,'Tính từ đầu lần chuyển này đến lần tiếp theo.',2,30,'giây'],
+            'duration'=>['Thời gian chuyển',480,'Thời gian trượt hoặc hòa ảnh.',300,2000,'ms'],
+            'effect'=>['Hiệu ứng','slide','Zoom kết hợp hòa ảnh. Ken Burns thêm chuyển động ngang.',
+                ['slide'=>'Trượt','fade'=>'Hòa ảnh','zoom-in'=>'Zoom In','zoom-out'=>'Zoom Out','ken-burns'=>'Ken Burns']],
+            'zoom'=>['Độ phóng',108,'Mức phóng tối đa với hiệu ứng zoom.',105,125,'%'],
+            'pause_hover'=>['Dừng khi rê chuột',true,'Tạm dừng khi con trỏ ở trên ảnh.'],
+            'indicators'=>['Vạch chọn ảnh',true,'Tắt để thay bằng hai nút trước và sau.'],
+            'swipe'=>['Vuốt chuyển ảnh',true,'Cho phép vuốt ngang trên màn hình cảm ứng.'],
+        ]],
+    ];
+}
+
+function kt26_config($group) {
+    $settings = [];
+    foreach (kt26_controls()[$group][2] as $name=>$spec) {
+        $default = $spec[1];
+        $value = kt26_opt($group.'_'.$name);
+        if ($value === null || $value === '') $value = $default;
+        if (is_bool($default)) $value = (bool)$value;
+        elseif (is_int($default)) $value = is_numeric($value) ? min($spec[4],max($spec[3],(int)$value)) : $default;
+        elseif (isset($spec[3])) $value = is_string($value) && isset($spec[3][$value]) ? $value : $default;
+        else $value = sanitize_text_field($value);
+        $settings[$name] = $value;
+    }
+    return $settings;
+}
+
+function kt26_register_controls($make) {
+    foreach (kt26_controls() as $group=>[$page,$title,$specs]) {
+        $fields = [];
+        foreach ($specs as $name=>$spec) {
+            [$label,$default,$help] = $spec;
+            $extra = ['default_value'=>$default,'instructions'=>$help];
+            if (is_bool($default)) {
+                $type = 'true_false';
+                $extra['ui'] = 1;
+            } elseif (is_int($default)) {
+                $type = 'number';
+                $extra += ['min'=>$spec[3],'max'=>$spec[4],'append'=>$spec[5],'step'=>1];
+            } elseif (isset($spec[3])) {
+                $type = 'select';
+                $extra['choices'] = $spec[3];
+            } else $type = 'text';
+            $fields[] = $make($group.'_'.$name,$label,$type,$extra);
+        }
+        acf_add_local_field_group(['key'=>'group_kt26_'.$group,'title'=>$title,'fields'=>$fields,'menu_order'=>10,
+            'location'=>[[['param'=>'options_page','operator'=>'==','value'=>'kt26-'.$page]]]]);
+    }
+}

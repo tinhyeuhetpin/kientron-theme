@@ -95,3 +95,7 @@ Ngày giờ GMT+7 | mã việc | SHA gốc | thay đổi và lý do | tệp/ID �
 ## 2026-12-29 21:35 GMT+7 | KT07E | từ 0ad4f0d
 
 - Sửa logo, ngắt dòng vòng tròn và sizes sau xem ảnh. git archive, PHP -l, node --check, WP Admin N và U cài ZIP cuối khớp 24/24 tệp mỗi site. Chrome 48 ảnh trước, 96 sau, 96 lượt hover và 24 lượt chọn ảnh qua 8 chiều rộng đạt. Kiểm tra ACF, URL, form chặn mail, ZIP cũ/mới, nonce, rollback. Đọc lại ba ZIP trong dist, SHA-256 và giới hạn ở KT07-TEST-REPORT.md. Hoàn tác theo KT07-UPGRADE.md. Chờ duyệt staging, chưa merge main hoặc triển khai production.
+
+## 2026-12-29 22:29 GMT+7 | KT08A | từ d68b938
+
+- Thay timer cố định bằng schema inc/settings.php có 8 trường slider, đăng ký functions và snapshot status. parts/slider.php truyền JSON cho studio.js và CSS. PHP lint và node --check đạt. Kiểm thử tích hợp tại KT08I. Hoàn tác theo KT08-UPGRADE.md hoặc revert KT08A.

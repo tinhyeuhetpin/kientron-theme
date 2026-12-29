@@ -6,7 +6,7 @@ if (!$slides) {
     return;
 }
 ?>
-<div class="kt-slider" role="group" aria-label="Dự án tiêu biểu">
+<div class="kt-slider" data-settings="<?php echo esc_attr(wp_json_encode(kt26_config('slider'))); ?>" role="group" aria-label="Dự án tiêu biểu">
     <?php foreach ($slides as $index=>$slide) : ?>
     <a href="<?php echo esc_url($slide['url']); ?>" <?php if ($index) echo 'inert aria-hidden="true"'; ?>>
         <?php echo wp_get_attachment_image($slide['image'],'full',false,[

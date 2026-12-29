@@ -25,12 +25,26 @@ document.querySelectorAll('.kt-slider').forEach(root => {
     const slides = [...root.querySelectorAll('a')];
     const [play, ...dots] = controls.querySelectorAll('button');
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-    let current = 0, paused = false, hover = false, timer, start, swiped;
+    const cfg = JSON.parse(root.dataset.settings);
+    const interval = cfg.interval * 1000;
+    let current = 0, paused = !cfg.autoplay, hover = false, timer, start, swiped;
     function schedule() {
         clearTimeout(timer);
-        if (!paused && !hover && !document.hidden && !reduced.matches && !root.matches(':focus-within')) {
-            timer = setTimeout(() => show(current + 1), 5000);
-        }
+        const run = !paused && !(cfg.pause_hover && hover) && !document.hidden && !reduced.matches && !root.matches(':focus-within');
+        const motion = slides[current].querySelector('img').getAnimations()[0];
+        if (motion && motion.playState !== 'finished') run ? motion.play() : motion.pause();
+        if (run) timer = setTimeout(() => show(current + 1), interval);
+    }
+    function zoom(slide) {
+        const img = slide.querySelector('img');
+        img.getAnimations().forEach(a => a.cancel());
+        if (reduced.matches || ['slide','fade'].includes(cfg.effect)) return;
+        const end = 'scale(' + cfg.zoom / 100 + ')';
+        const frames = cfg.effect === 'ken-burns'
+            ? ['translateX(-2%) scale(1.05)', 'translateX(2%) ' + end]
+            : ['scale(1)', end];
+        if (cfg.effect === 'zoom-out') frames.reverse();
+        img.animate({transform:frames}, {duration:interval + cfg.duration, fill:'forwards'});
     }
     function show(index) {
         const next = (index + slides.length) % slides.length;
@@ -44,19 +58,40 @@ document.querySelectorAll('.kt-slider').forEach(root => {
             else dots[i].removeAttribute('aria-current');
             if (!reduced.matches && next !== current && (active || i === current)) {
                 const x = active ? direction : 0;
-                slide.animate([{transform:'translateX('+x*100+'%)'},
-                    {transform:'translateX('+(x-direction)*100+'%)'}], {duration:480,easing:'ease-in-out'});
+                const timing = {duration:cfg.duration,easing:'ease-in-out'};
+                if (cfg.effect === 'slide') {
+                    slide.animate({transform:['translateX('+x*100+'%)','translateX('+(x-direction)*100+'%)']}, timing);
+                } else if (!active) {
+                    slide.animate({transform:['none','none'],opacity:[1,0],zIndex:[1,1]},timing);
+                }
             }
         });
+        if (next !== current || reduced.matches) zoom(slides[next]);
         current = next;
         schedule();
     }
     controls.hidden = false;
+    zoom(slides[0]);
+    if (!cfg.indicators) {
+        dots.forEach(dot => dot.hidden = true);
+        for (const step of [-1,1]) {
+            const arrow = document.createElement('button');
+            arrow.type = 'button';
+            arrow.textContent = step < 0 ? '←' : '→';
+            arrow.setAttribute('aria-label', step < 0 ? 'Ảnh trước' : 'Ảnh sau');
+            arrow.onclick = () => show(current + step);
+            controls.append(arrow);
+        }
+    }
+    function label() {
+        play.textContent = paused ? '▶' : 'Ⅱ';
+        play.setAttribute('aria-label', paused ? 'Phát' : 'Tạm dừng');
+    }
+    label();
     dots.forEach((dot, i) => dot.addEventListener('click', () => show(i)));
     play.addEventListener('click', () => {
         paused = !paused;
-        play.textContent = paused ? '▶' : 'Ⅱ';
-        play.setAttribute('aria-label', paused ? 'Phát' : 'Tạm dừng');
+        label();
         schedule();
     });
     root.addEventListener('pointerenter', e => {hover = e.pointerType === 'mouse'; schedule();});
@@ -67,6 +102,7 @@ document.querySelectorAll('.kt-slider').forEach(root => {
     reduced.addEventListener('change', () => show(current));
     root.addEventListener('touchstart', e => {
         swiped = false;
+        if (!cfg.swipe) return;
         start = e.touches.length === 1 ? e.touches[0] : null;
         clearTimeout(timer);
     }, {passive:true});

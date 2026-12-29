@@ -1,6 +1,8 @@
 <?php
 defined('ABSPATH') || exit;
 
+require __DIR__.'/inc/settings.php';
+
 function kt26_pages() {
     return ['home'=>'Trang chủ','about'=>'Về chúng tôi','services'=>'Dịch vụ','projects'=>'Dự án','contact'=>'Liên hệ'];
 }
@@ -11,6 +13,7 @@ add_action('acf/init', function () {
     $make = function ($name, $label, $type='text', $extra=[]) {
         return ['key'=>'field_kt26_'.$name,'name'=>'kt26_'.$name,'label'=>$label,'type'=>$type] + $extra;
     };
+    kt26_register_controls($make);
     foreach (kt26_pages() as $key=>$label) {
         $fields[] = $make($key,$label,'post_object',['post_type'=>['page'],'return_format'=>'id','allow_null'=>1]);
     }
