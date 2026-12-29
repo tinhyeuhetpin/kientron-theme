@@ -70,6 +70,7 @@ document.querySelectorAll('.kt-slider').forEach(root => {
     dots.forEach((dot, i) => dot.addEventListener('click', () => show(i)));
     play.addEventListener('click', () => {
         paused = !paused;
+        if (!paused) play.blur();
         label();
         schedule();
     });
@@ -79,6 +80,7 @@ document.querySelectorAll('.kt-slider').forEach(root => {
     root.addEventListener('focusout', () => queueMicrotask(schedule));
     document.addEventListener('visibilitychange', schedule);
     reduced.addEventListener('change', () => show(current));
+    root.addEventListener('pointerdown', () => {swiped = false;});
     root.addEventListener('touchstart', e => {
         swiped = false;
         if (!cfg.swipe) return;

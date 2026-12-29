@@ -135,7 +135,7 @@ function kt26_project_filters(&$warnings) {
                 $warnings[] = 'Danh mục bị trùng hoặc không tồn tại #'.$id;
                 continue;
             }
-            $ordered[$id] = $row['kt26_filter_label'] ?: $by_id[$id]->name;
+            $ordered[$id] = ($row['kt26_filter_label'] ?? '') ?: $by_id[$id]->name;
         }
     } else {
         foreach (['Nhà ở'=>['nha-o'],'Nội thất'=>['noi-that'],'Công trình dịch vụ'=>['cong-trinh-dich-vu','dich-vu'],

@@ -16,14 +16,15 @@ document.querySelectorAll('.kt-letter').forEach(letter => {
             return anim.finished.catch(() => {}).then(() => anim);
         };
         const extract = () => Promise.all([
-            animate(paper, [{transform:'translateY(-8%)'},{transform:'translateY(-48%)',offset:.68},
-                {transform:'translateY(-52%) scale(1.12)',opacity:0}], .46),
+            animate(paper, [{transform:opening ? getComputedStyle(paper).transform : 'none'},{transform:'translateY(-32%)',offset:.64},
+                {transform:'translateY(10%) scale(1.2,1.55)'}], .46),
             ...[...letter.querySelectorAll('.kt-fold,.kt-envelope-back,.kt-read')].map(el =>
                 animate(el, {opacity:[1,1,0],transform:['none','translateY(10%)']},.46))
         ]);
         const expand = height => Promise.all([
-            animate(letter, [{height:height+'px',opacity:0,transform:'scale(.8)',overflow:'hidden'},
-                {height:letter.offsetHeight+'px',opacity:1,transform:'none',overflow:'hidden'}],.54),
+            animate(letter, [{height:height+'px',transform:'translateY(-6%) scale(.75,.84)',overflow:'hidden'},
+                {height:letter.offsetHeight+'px',transform:'none',overflow:'hidden'}],.54),
+            animate(summary,{opacity:[0,1,1]},.54),
             animate(letter.querySelector('p'),{opacity:[0,0,1]},.54)
         ]);
         const reset = animations => animations.forEach(a => a.cancel());

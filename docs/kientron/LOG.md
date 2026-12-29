@@ -127,3 +127,7 @@ Ngày giờ GMT+7 | mã việc | SHA gốc | thay đổi và lý do | tệp/ID �
 ## 2026-12-29 22:32 GMT+7 | KT08H | từ 2465f2e
 
 - Tách home, about, projects. routing chỉ tải theo trang. admin phân biệt 0 và chưa lưu, import settings.json theo nhóm, giữ ZIP 1.2 và 1.3. PHP -l và node --check đạt. Bộ tạo kt08-package.php giữ nguyên các ảnh, không mang ID danh mục giữa site. Kiểm thử tích hợp tại KT08I. Hoàn tác theo KT08-UPGRADE.md hoặc revert KT08H.
+
+## 2026-12-29 22:43 GMT+7 | KT08I | từ b33906c
+
+- Sửa chữ ngược WebKit trong about.css, giữ giấy qua hai pha trong about.js, cập nhật home.js, render, search và style.css. Không thêm field. Cài ZIP cuối qua WP Admin khớp 33/33 tệp trên mỗi site. PHP -l 22 tệp, node --check 5 JS, 108 ảnh, Chrome, Edge, Firefox và WebKit đạt. Xem KT08-TEST-REPORT.md cho thử nghiệm và giới hạn. Chưa có Safari thật, staging và production. Hoàn tác theo KT08-UPGRADE.md.

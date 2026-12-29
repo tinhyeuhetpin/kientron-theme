@@ -6,7 +6,9 @@ function kt26_keyword($value) {
 }
 
 function kt26_search_args($term) {
-    $types = array_values(array_filter(['post','page','ot_portfolio'],'is_post_type_viewable'));
+    $types = array_values(array_filter(['post','page','ot_portfolio'],function ($type) {
+        return post_type_exists($type) && is_post_type_viewable($type);
+    }));
     return ['kt26_public'=>true,'s'=>$term,'post_type'=>$types,'post_status'=>'publish',
         'ignore_sticky_posts'=>true,'has_password'=>false,'posts_per_page'=>12];
 }
