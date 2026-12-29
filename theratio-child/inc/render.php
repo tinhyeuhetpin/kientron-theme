@@ -93,3 +93,26 @@ function kt26_slides(&$issues) {
     }
     return $slides;
 }
+
+function kt26_value_index($title,$position) {
+    $titles = ['Thấu hiểu để kiến tạo','Mỗi công trình, một câu chuyện','Đơn giản nhưng không đơn điệu','Hoàn thiện để tạo giá trị'];
+    $index = array_search(trim($title),$titles,true);
+    return $index === false ? $position : $index;
+}
+
+function kt26_default_label($index) {
+    return ['Kiến tạo','Khởi ý','Tinh giản','Vẹn tròn'][$index] ?? '';
+}
+
+// Populate the editor before sorting, leaving stored values untouched until Save.
+add_filter('acf/prepare_field/key=field_kt26_values',function ($field) {
+    $position = 0;
+    foreach ($field['value'] ?: [] as $key=>$row) {
+        if (empty($row['field_kt26_values_label'])) {
+            $index = kt26_value_index($row['field_kt26_values_title'] ?? '',$position);
+            $field['value'][$key]['field_kt26_values_label'] = kt26_default_label($index);
+        }
+        $position++;
+    }
+    return $field;
+});

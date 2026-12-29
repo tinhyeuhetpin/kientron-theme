@@ -28,7 +28,11 @@ add_action('acf/init', function () {
             $make($k.'_title','Tiêu đề'),$make($k.'_text','Nội dung / giá trị','textarea'),
             $make($k.'_image','Ảnh / biểu tượng','image',['return_format'=>'id'])
         ]]);
+        if ($k === 'values') $fields[count($fields)-1]['sub_fields'][] = $make('values_label','Nhãn');
     }
+    $fields[] = $make('values_brand','Tên trên vòng tròn');
+    $fields[] = $make('values_heading','Tiêu đề vòng tròn');
+    $fields[] = $make('values_note','Chú thích vòng tròn');
     $fields[] = $make('partners','Logo đối tác','gallery',['return_format'=>'id']);
     $fields[] = $make('hero_projects','Dự án đầu trang','relationship',[
         'post_type'=>['ot_portfolio'],'return_format'=>'id','max'=>3,
@@ -39,7 +43,7 @@ add_action('acf/init', function () {
     $groups = [
         'mapping'=>array_merge(array_keys(kt26_pages()),['single']),
         'home'=>['hero','hero_projects','intro','numbers','partners','steps'],
-        'about'=>['story','letter_title','letter_brand','history','principles','values'],
+        'about'=>['story','letter_title','letter_brand','history','principles','values','values_brand','values_heading','values_note'],
         'services'=>['services_list','prices'],
         'projects'=>['featured'],
         'contact'=>['pitch','form','address','phone','email'],

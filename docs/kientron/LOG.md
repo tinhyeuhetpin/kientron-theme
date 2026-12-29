@@ -87,3 +87,7 @@ Ngày giờ GMT+7 | mã việc | SHA gốc | thay đổi và lý do | tệp/ID �
 ## 2026-12-29 21:27 GMT+7 | KT07C | từ c5cdeb7
 
 - HTML details, nếp gấp CSS, tiêu đề và tên trên thư trong ACF, logo và history cũ. PHP -l và node --check đạt. Đợi đối chiếu ảnh, bàn phím và zoom trên ZIP tại E. Hoàn tác revert KT07C.
+
+## 2026-12-29 21:28 GMT+7 | KT07D | từ 790314e
+
+- Thêm nhãn theo hàng ACF và nội dung vòng tròn, ánh xạ dữ liệu cũ khi hiển thị và khi sửa, ưu tiên icon khách. Bố cục dọc dưới 1001px. PHP -l đạt sau sửa cú pháp nhánh icon. Đã tạo ứng viên 1.3.0 qua git archive. Kiểm tra hiển thị ở E. Hoàn tác revert KT07D.

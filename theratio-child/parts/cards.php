@@ -1,7 +1,13 @@
 <?php defined('ABSPATH') || exit; ?>
 <section class="kt-<?php echo esc_attr($key); ?>">
     <?php if ($caption) echo '<small>'.esc_html($caption).'</small>'; ?>
-    <h2><?php echo esc_html($heading); ?></h2>
+    <?php if ($key === 'values') : ?>
+    <div class="kt-orbit">
+        <small><?php echo esc_html(kt26_opt('values_brand') ?: 'Kiến Tròn'); ?></small>
+        <h2><?php echo esc_html(kt26_opt('values_heading') ?: $heading); ?></h2>
+        <span><?php echo esc_html(kt26_opt('values_note') ?: 'Bốn giá trị tạo nên tinh thần Kiến Tròn'); ?></span>
+    </div>
+    <?php else : ?><h2><?php echo esc_html($heading); ?></h2><?php endif; ?>
     <div class="kt-cards">
     <?php foreach ($rows as $i => $row) :
         $title = esc_html($row[$prefix.'title'] ?? '');
@@ -9,6 +15,21 @@
         $image = $row[$prefix.'image'] ?? 0;
         if ($key === 'principles') : ?>
         <details><summary><?php kt26_picture($image); ?><strong><?php echo $title; ?></strong><small>Nhấn để xem</small></summary><p><?php echo $body; ?></p></details>
+        <?php elseif ($key === 'values') :
+            $index = kt26_value_index($row[$prefix.'title'] ?? '',$i);
+            $label = ($row[$prefix.'label'] ?? '') ?: kt26_default_label($index);
+            $paths = [
+                'M2 11L12 2l10 9M5 9v12h5v-7h4v7h5V9',
+                'M8 16c0-3-4-4-3-9a7 7 0 0 1 14 0c1 5-3 6-3 9zM9 19h6m-5 3h4',
+                'M3 2v19h19M3 21L21 3M9 21v-3m4 3v-2m4 2v-3',
+                'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M8 12l3 3 5-6'
+            ]; ?>
+        <article><div class="kt-lift">
+            <span class="kt-symbol"><?php if ($image) : kt26_picture($image); else : ?>
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="<?php echo esc_attr($paths[$index%4]); ?>"/></svg>
+            <?php endif; ?></span>
+            <div><small><?php echo esc_html($label); ?></small><h3><?php echo $title; ?></h3><p><?php echo $body; ?></p></div>
+        </div></article>
         <?php elseif ($key === 'services_list') : ?>
         <article><div class="kt-lift"><?php kt26_picture($image); ?>
             <h3><?php echo $title; ?></h3><p><?php echo $body; ?></p>
