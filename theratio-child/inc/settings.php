@@ -31,6 +31,11 @@ function kt26_controls() {
             'effect'=>['Hiệu ứng','flip-horizontal','Hướng lật của từng thẻ.',['flip-horizontal'=>'Lật ngang','flip-vertical'=>'Lật dọc','fade'=>'Hòa mờ','none'=>'Tắt']],
             'duration'=>['Thời lượng',600,'Thời gian lật một mặt.',300,1500,'ms'],
         ]],
+        'orbit'=>['about','Quỹ đạo giá trị',[
+            'enabled'=>['Chuyển động',true,'Tắt để giữ nguyên các chi tiết trang trí.'],
+            'speed'=>['Thời gian một vòng',52,'Chu kỳ lớp chính, lớp phụ quay chậm hơn.',10,120,'giây'],
+            'direction'=>['Chiều quay','normal','Chiều quay của chấm xám.',['normal'=>'Thuận chiều kim đồng hồ','reverse'=>'Ngược chiều kim đồng hồ']],
+        ]],
     ];
 }
 

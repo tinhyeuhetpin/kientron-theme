@@ -195,3 +195,14 @@ document.querySelectorAll('.kt-flip').forEach(card => {
     });
     card.addEventListener('keydown', e => {if (e.key === 'Escape') turn(false);});
 });
+
+document.querySelectorAll('.kt-orbit[data-spin="1"]').forEach(orbit => {
+    if (!window.IntersectionObserver) return;
+    let visible = false;
+    const sync = () => orbit.style.setProperty('--running', visible && !document.hidden ? 'running' : 'paused');
+    new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        sync();
+    }).observe(orbit);
+    document.addEventListener('visibilitychange', sync);
+});

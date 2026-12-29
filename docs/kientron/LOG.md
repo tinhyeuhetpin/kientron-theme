@@ -111,3 +111,7 @@ Ngày giờ GMT+7 | mã việc | SHA gốc | thay đổi và lý do | tệp/ID �
 ## 2026-12-29 22:30 GMT+7 | KT08D | từ 8c79692
 
 - Chuyển details thành hai mặt grid tự giãn theo nội dung. cards.php và studio.js/css dùng principle_trigger/effect/duration. PHP -l và node --check đạt. Cần đối chiếu WebKit. Kiểm thử tích hợp tại KT08I. Hoàn tác theo KT08-UPGRADE.md hoặc revert KT08D.
+
+## 2026-12-29 22:30 GMT+7 | KT08E | từ 58ca0f2
+
+- Thay chấm tĩnh trong cards.php và CSS, JS theo dõi viewport và tab. orbit_enabled/speed/direction, 52 giây cho lớp chính. PHP -l và node --check đạt. Kiểm thử tích hợp tại KT08I. Hoàn tác theo KT08-UPGRADE.md hoặc revert KT08E.

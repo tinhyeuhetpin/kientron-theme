@@ -9,7 +9,9 @@ elseif ($key === 'principles') :
 endif; ?>>
     <?php if ($caption) echo '<small>'.esc_html($caption).'</small>'; ?>
     <?php if ($key === 'values') : ?>
-    <div class="kt-orbit">
+    <?php $orbit = kt26_config('orbit'); ?>
+    <div class="kt-orbit" data-spin="<?php echo (int)$orbit['enabled']; ?>" style="--period:<?php echo (int)$orbit['speed']; ?>s;--dir:<?php echo esc_attr($orbit['direction']); ?>;--counter:<?php echo $orbit['direction']==='normal'?'reverse':'normal'; ?>">
+        <i aria-hidden="true"></i><i aria-hidden="true"></i>
         <small><?php echo esc_html(kt26_opt('values_brand') ?: 'Kiến Tròn'); ?></small>
         <h2><?php echo esc_html(kt26_opt('values_heading') ?: $heading); ?></h2>
         <span><?php echo esc_html(kt26_opt('values_note') ?: 'Bốn giá trị tạo nên tinh thần Kiến Tròn'); ?></span>
