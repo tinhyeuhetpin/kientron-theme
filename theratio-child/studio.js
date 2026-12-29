@@ -179,3 +179,19 @@ document.querySelectorAll('.kt-letter').forEach(letter => {
     close.addEventListener('click', toggle);
     letter.addEventListener('keydown', e => {if (e.key === 'Escape' && letter.open) toggle();});
 });
+
+document.querySelectorAll('.kt-flip').forEach(card => {
+    function turn(open) {
+        card.setAttribute('aria-expanded', String(open));
+        card.querySelector('.kt-front').setAttribute('aria-hidden', String(open));
+        card.querySelector('.kt-reverse').setAttribute('aria-hidden', String(!open));
+    }
+    const hover = card.closest('[data-trigger="hover"]');
+    const useHover = e => hover && e.pointerType === 'mouse' && matchMedia('(hover:hover)').matches;
+    card.addEventListener('pointerenter', e => {if (useHover(e)) turn(true);});
+    card.addEventListener('pointerleave', e => {if (useHover(e)) turn(false);});
+    card.addEventListener('click', e => {
+        if (!useHover(e) || !e.detail) turn(card.getAttribute('aria-expanded') !== 'true');
+    });
+    card.addEventListener('keydown', e => {if (e.key === 'Escape') turn(false);});
+});

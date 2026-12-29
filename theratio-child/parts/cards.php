@@ -3,6 +3,9 @@
     $cfg = kt26_config('service');
     $alpha = ['off'=>0,'light'=>.09,'medium'=>.16,'strong'=>.25][$cfg['shadow']];
     printf('data-motion="%s" style="--up:-%dpx;--time:%dms;--scale:%s;--shade:%s"',esc_attr($cfg['effect']),$cfg['lift'],$cfg['duration'],$cfg['zoom']/100,$alpha);
+elseif ($key === 'principles') :
+    $cfg = kt26_config('principle');
+    printf('data-flip="%s" data-trigger="%s" style="--turn:%dms"',esc_attr($cfg['effect']),esc_attr($cfg['trigger']),$cfg['duration']);
 endif; ?>>
     <?php if ($caption) echo '<small>'.esc_html($caption).'</small>'; ?>
     <?php if ($key === 'values') : ?>
@@ -18,7 +21,13 @@ endif; ?>>
         $body = nl2br(esc_html($row[$prefix.'text'] ?? ''));
         $image = $row[$prefix.'image'] ?? 0;
         if ($key === 'principles') : ?>
-        <details><summary><?php kt26_picture($image); ?><strong><?php echo $title; ?></strong><small>Nhấn để xem</small></summary><p><?php echo $body; ?></p></details>
+        <button type="button" aria-expanded="false" class="kt-flip">
+            <span class="kt-faces">
+                <span class="kt-front"><?php kt26_picture($image); ?><strong><?php echo $title; ?></strong><small>Nhấn để xem</small></span>
+                <span class="kt-reverse" aria-hidden="true"><strong><?php echo $title; ?></strong><span><?php echo $body; ?></span><small>Nhấn để quay lại</small></span>
+            </span>
+        </button>
+        <noscript><p><?php echo $body; ?></p></noscript>
         <?php elseif ($key === 'values') :
             $index = kt26_value_index($row[$prefix.'title'] ?? '',$i);
             $label = ($row[$prefix.'label'] ?? '') ?: kt26_default_label($index);

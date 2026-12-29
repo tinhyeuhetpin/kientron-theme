@@ -107,3 +107,7 @@ Ngày giờ GMT+7 | mã việc | SHA gốc | thay đổi và lý do | tệp/ID �
 ## 2026-12-29 22:29 GMT+7 | KT08C | từ 7808350
 
 - Thay cuộn tự động bằng hai pha đảo chiều và khóa thao tác chồng. about.php, studio.js/css và letter_duration. PHP -l, node --check đạt. Kiểm thử tích hợp tại KT08I. Hoàn tác theo KT08-UPGRADE.md hoặc revert KT08C.
+
+## 2026-12-29 22:30 GMT+7 | KT08D | từ 8c79692
+
+- Chuyển details thành hai mặt grid tự giãn theo nội dung. cards.php và studio.js/css dùng principle_trigger/effect/duration. PHP -l và node --check đạt. Cần đối chiếu WebKit. Kiểm thử tích hợp tại KT08I. Hoàn tác theo KT08-UPGRADE.md hoặc revert KT08D.

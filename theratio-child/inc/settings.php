@@ -26,6 +26,11 @@ function kt26_controls() {
         'letter'=>['about','Chuyển động phong thư',[
             'duration'=>['Thời lượng mở thư',820,'Đặt 0 để tắt chuyển động.',0,2000,'ms'],
         ]],
+        'principle'=>['about','Triết lý làm việc',[
+            'trigger'=>['Thao tác','click','Cảm ứng luôn dùng chạm.',['click'=>'Nhấn','hover'=>'Rê chuột']],
+            'effect'=>['Hiệu ứng','flip-horizontal','Hướng lật của từng thẻ.',['flip-horizontal'=>'Lật ngang','flip-vertical'=>'Lật dọc','fade'=>'Hòa mờ','none'=>'Tắt']],
+            'duration'=>['Thời lượng',600,'Thời gian lật một mặt.',300,1500,'ms'],
+        ]],
     ];
 }
 
