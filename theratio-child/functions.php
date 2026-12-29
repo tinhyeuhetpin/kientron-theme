@@ -76,6 +76,7 @@ function kt26_form_id() {
 }
 
 require __DIR__.'/inc/routing.php';
+require __DIR__.'/inc/search.php';
 if (is_admin()) {
     require __DIR__.'/inc/status.php';
     require __DIR__.'/inc/admin.php';

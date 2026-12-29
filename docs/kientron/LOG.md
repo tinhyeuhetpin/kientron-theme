@@ -115,3 +115,7 @@ Ngày giờ GMT+7 | mã việc | SHA gốc | thay đổi và lý do | tệp/ID �
 ## 2026-12-29 22:30 GMT+7 | KT08E | từ 58ca0f2
 
 - Thay chấm tĩnh trong cards.php và CSS, JS theo dõi viewport và tab. orbit_enabled/speed/direction, 52 giây cho lớp chính. PHP -l và node --check đạt. Kiểm thử tích hợp tại KT08I. Hoàn tác theo KT08-UPGRADE.md hoặc revert KT08E.
+
+## 2026-12-29 22:31 GMT+7 | KT08F | từ d3105d2
+
+- Header grid và details tìm kiếm trong studio, finder, search và routing. search_enabled/placeholder/live. WP_Query giới hạn post, page, portfolio và 3 khóa công khai theo ID. PHP -l và node --check đạt. Kiểm thử tích hợp tại KT08I. Hoàn tác theo KT08-UPGRADE.md hoặc revert KT08F.

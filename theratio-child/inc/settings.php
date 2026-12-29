@@ -36,6 +36,11 @@ function kt26_controls() {
             'speed'=>['Thời gian một vòng',52,'Chu kỳ lớp chính, lớp phụ quay chậm hơn.',10,120,'giây'],
             'direction'=>['Chiều quay','normal','Chiều quay của chấm xám.',['normal'=>'Thuận chiều kim đồng hồ','reverse'=>'Ngược chiều kim đồng hồ']],
         ]],
+        'search'=>['shared','Tìm kiếm',[
+            'enabled'=>['Bật tìm kiếm',true,'Hiện kính lúp trên thanh đầu trang.'],
+            'placeholder'=>['Gợi ý nhập','Tìm kiếm nội dung, dự án...','Dòng chữ khi chưa nhập từ khóa.'],
+            'live'=>['Gợi ý trực tiếp',true,'Tối đa 6 kết quả khi nhập từ hai ký tự.'],
+        ]],
     ];
 }
 

@@ -40,6 +40,7 @@ function kt26_view() {
     if (!kt26_ready() || is_preview() || is_feed() || is_embed() || is_404() || (isset($_GET['elementor-preview']) && current_user_can('edit_post',get_queried_object_id()))) {
         return '';
     }
+    if (is_search() && get_query_var('kt26_public')) return 'search';
     if (is_singular('ot_portfolio') && kt26_opt('single')) {
         return 'single';
     }

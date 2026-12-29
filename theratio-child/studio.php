@@ -28,11 +28,14 @@ $drawing = wp_get_attachment_image_url(kt26_opt('drawing'), 'full');
         <a href="<?php echo esc_url($links[$key]); ?>" <?php if ($view === $key) echo 'aria-current="page"'; ?>><?php echo esc_html($label); ?></a>
     <?php endforeach; ?>
     </nav>
+    <?php if (kt26_config('search')['enabled']) require __DIR__.'/parts/finder.php'; ?>
 </header>
 <?php endif; ?>
 <main id="kt-main" tabindex="-1" <?php if ($drawing) echo 'style="--plan:url(&quot;'.esc_url($drawing).'&quot;)"'; ?>>
 <?php
-if (post_password_required($id)) {
+if ($view === 'search') {
+    require __DIR__.'/parts/search.php';
+} elseif (post_password_required($id)) {
     echo get_the_password_form($id);
 } elseif (isset($kt_pages[$view]) || $view === 'single') {
     require __DIR__.'/parts/'.$view.'.php';
