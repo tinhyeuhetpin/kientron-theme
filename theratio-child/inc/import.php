@@ -1,6 +1,8 @@
 <?php
 defined('ABSPATH') || exit;
 
+require __DIR__.'/service-images.php';
+
 function kt26_sections() {
     return [
         'brand'=>['Header và Footer',['logo','drawing','tagline']],
@@ -15,7 +17,7 @@ function kt26_sections() {
 
 add_action('kt26_import_controls', function () {
     echo '<h2>2. Nhập giao diện mẫu giống bản bàn giao</h2>
-    <p>Không chọn tệp để chỉ thiết lập trang. Gói kientron-demo-import-1.2.0.zip chứa ảnh và nội dung theo Canva. Mặc định giữ dữ liệu hiện có, chỉ điền trường trống trong mục được chọn.</p>
+    <p>Không chọn tệp để chỉ thiết lập trang. Gói kientron-demo-import-1.3.0.zip chứa ảnh và nội dung theo Canva. Mặc định giữ dữ liệu hiện có, chỉ điền trường trống trong mục được chọn.</p>
     <input type="file" name="demo" accept=".zip">';
     foreach (kt26_sections() as $key=>$section) {
         echo '<p><label><input type="checkbox" name="sections[]" value="'.esc_attr($key).'" checked> '.esc_html($section[0]).'</label></p>';
@@ -41,6 +43,7 @@ function kt26_import_image($zip,$name,&$log) {
     if ($ids && wp_attachment_is_image($ids[0])) return $loaded[$name] = $ids[0];
     $titles = ['logo'=>'Kiến Tròn Studio','story'=>'Ant Circle','drawing'=>'Bản vẽ kiến trúc',
         'hero'=>'Nhà phố','nha-chi-trang'=>'Nhà chị Trang','project-3'=>'Biệt thự','project-4'=>'Mặt tiền công trình'];
+    foreach (kt26_service_titles() as $i=>$title) $titles['service-'.$i] = $title;
     $file = wp_tempnam($name.'.png');
     if (!$file) throw new RuntimeException('Không thể tạo tệp tạm');
     try {
@@ -106,13 +109,7 @@ add_action('kt26_before_apply',function (&$backup,&$log,&$form) {
         if (!empty($_POST['new_form']) || !empty($_POST['canva_projects'])) throw new RuntimeException('Cần chọn gói ZIP nội dung');
         return;
     }
-    if (!current_user_can('upload_files') || !class_exists('ZipArchive')) throw new RuntimeException('Kiểm tra quyền tải tệp và PHP ZipArchive');
-    if ($file['error'] || !is_uploaded_file($file['tmp_name']) ||
-        hash_file('sha256',$file['tmp_name']) !== '7f292588197fcb7cee830a27335c976cd5cd4df6e3c4698057c5fc2b3b791c49') {
-        throw new RuntimeException('Gói không đúng bản 1.2.0 hoặc vượt giới hạn tải lên. Hãy dùng ZIP gốc.');
-    }
-    $zip = new ZipArchive();
-    if ($zip->open($file['tmp_name']) !== true) throw new RuntimeException('Không thể đọc ZIP');
+    $zip = kt26_open_demo($file,$version);
     require_once ABSPATH.'wp-admin/includes/file.php';
     require_once ABSPATH.'wp-admin/includes/media.php';
     require_once ABSPATH.'wp-admin/includes/image.php';
@@ -140,7 +137,11 @@ add_action('kt26_before_apply',function (&$backup,&$log,&$form) {
                     foreach ($value as $i=>$row) {
                         $value[$i] = [];
                         foreach ($row as $sub=>$text) $value[$i]['field_'.$sub] = $text;
-                        if (in_array($key,['services_list','principles'],true)) $value[$i][$field.'_image'] = $photo($i);
+                        if ($key === 'services_list' && $version === '1.3.0') {
+                            $value[$i][$field.'_image'] = kt26_import_image($zip,'service-'.$i,$log);
+                        } elseif ($key === 'services_list' || $key === 'principles') {
+                            $value[$i][$field.'_image'] = $photo($i);
+                        }
                     }
                 }
             }

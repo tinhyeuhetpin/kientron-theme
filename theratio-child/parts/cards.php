@@ -9,6 +9,10 @@
         $image = $row[$prefix.'image'] ?? 0;
         if ($key === 'principles') : ?>
         <details><summary><?php kt26_picture($image); ?><strong><?php echo $title; ?></strong><small>Nhấn để xem</small></summary><p><?php echo $body; ?></p></details>
+        <?php elseif ($key === 'services_list') : ?>
+        <article><div class="kt-lift"><?php kt26_picture($image); ?>
+            <h3><?php echo $title; ?></h3><p><?php echo $body; ?></p>
+        </div></article>
         <?php else : ?>
         <article>
             <?php if ($key === 'steps') : ?>

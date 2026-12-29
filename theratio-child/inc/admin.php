@@ -91,8 +91,10 @@ function kt26_setup() {
     do_action('kt26_import_controls');
     echo '<h2>3. Xác nhận</h2><label><input type="checkbox" required name="confirm" value="1"> Đặt trang chủ tĩnh theo lựa chọn và áp dụng cấu hình trên. Không sửa nội dung các trang hiện có.</label>';
     submit_button('Hoàn thành thiết lập');
-    echo '<progress hidden aria-label="Đang xử lý"></progress> <span role="status"></span></form></div>';
-    wp_enqueue_script('kt26-setup',get_stylesheet_directory_uri().'/setup.js',[],'1.2.0',true);
+    echo '<progress hidden aria-label="Đang xử lý"></progress> <span role="status"></span></form>';
+    kt26_image_form();
+    echo '</div>';
+    wp_enqueue_script('kt26-setup',get_stylesheet_directory_uri().'/setup.js',[],'1.3.0',true);
 }
 
 function kt26_show_log() {
@@ -184,7 +186,8 @@ function kt26_apply(&$backup, &$log) {
 
 add_action('admin_post_kt26_run', function () {
     $task = sanitize_key($_POST['task'] ?? '');
-    if (!current_user_can('manage_options') || !kt26_ready() || !in_array($task,['setup','save','auto','manual','pending'],true)) wp_die('Không thể thực hiện',403);
+    $applying = in_array($task,['setup','images'],true);
+    if (!current_user_can('manage_options') || !kt26_ready() || !in_array($task,['setup','images','save','auto','manual','pending'],true)) wp_die('Không thể thực hiện',403);
     check_admin_referer('kt26_'.$task);
     if ($task !== 'save' && empty($_POST['confirm'])) wp_die('Cần xác nhận');
     if (!add_option('kt26_lock',time(),'','no')) {
@@ -195,12 +198,13 @@ add_action('admin_post_kt26_run', function () {
     $log = [];
     $error = false;
     try {
-        if ($task === 'save' || $task === 'setup') {
+        if ($task === 'save' || $applying) {
             $backup = kt26_snapshot();
             $backup['date'] = current_time('mysql');
-            if ($task === 'setup') {
+            if ($applying) {
                 update_option('kt26_pending',$backup,false);
-                kt26_apply($backup,$log);
+                if ($task === 'images') kt26_update_images($backup,$log);
+                else kt26_apply($backup,$log);
             }
             else $log[] = 'Đã sao lưu';
             $backup['log'] = $log;
@@ -219,15 +223,15 @@ add_action('admin_post_kt26_run', function () {
     } catch (Throwable $e) {
         $error = true;
         $log[] = $e->getMessage();
-        if ($task === 'setup' && isset($backup)) {
+        if ($applying && isset($backup)) {
             kt26_restore($backup);
             $log[] = 'Đã phục hồi cấu hình trước khi nhập';
         }
     } finally {
-        if ($task === 'setup') delete_option('kt26_pending');
+        if ($applying) delete_option('kt26_pending');
         delete_option('kt26_lock');
     }
     set_transient('kt26_result_'.get_current_user_id(),compact('log','error')+['lines'=>$log],600);
-    wp_safe_redirect(kt26_admin_link($task === 'setup' ? 'setup':'backup'));
+    wp_safe_redirect(kt26_admin_link($applying ? 'setup':'backup'));
     exit;
 });
